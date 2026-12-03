@@ -1,0 +1,78 @@
+{
+  "cell_id": "20180103_sample_2",
+  "donor_id": "mouse_BXLFB",
+  "split_seed": 19,
+  "scenario": "expression+morphology",
+  "source_asset_id": "b643718a-5d2c-4e0a-838d-8b4bec91de56",
+  "sweep": 10,
+  "measured_baseline_mv": -67.053026,
+  "step_pa": -40.0,
+  "step_on_ms": 100.0,
+  "step_off_ms": 700.0,
+  "fixed_tau_ms": 20.0,
+  "bin_width_ms": 1,
+  "window_samples": {
+    "step": 600,
+    "last_100_ms_of_step": 100,
+    "entire_sweep": 900
+  },
+  "measurement": "Mean absolute error against the averages of 25 voltage samples in each 1 ms bin.",
+  "conditioning": "Each curve receives the measured pre-step baseline and measured stimulus. Only the resistance prediction hides the electrophysiology block. Tau is fixed; no parameter is fitted to the evaluated sweep.",
+  "scope": "One recorded subthreshold trace from one held-out mouse. This descriptive comparison supplies no population-level inference about voltage prediction or spike dynamics.",
+  "models": {
+    "no_response": {
+      "resistance_mohm": null,
+      "mae_mv": {
+        "step": 4.429531323333331,
+        "last_100_ms_of_step": 3.9903792199999986,
+        "entire_sweep": 3.2329515511111095
+      }
+    },
+    "equal": {
+      "resistance_mohm": 118.64637501616993,
+      "mae_mv": {
+        "step": 0.5467930498105805,
+        "last_100_ms_of_step": 0.7554757806336937,
+        "entire_sweep": 0.6662388100149469
+      }
+    },
+    "weighted": {
+      "resistance_mohm": 118.1996376872388,
+      "mae_mv": {
+        "step": 0.5403361062800446,
+        "last_100_ms_of_step": 0.7376062874764986,
+        "entire_sweep": 0.661536743295583
+      }
+    },
+    "joint": {
+      "resistance_mohm": 88.4356888013129,
+      "mae_mv": {
+        "step": 1.010123702117425,
+        "last_100_ms_of_step": 0.4529516679572502,
+        "entire_sweep": 0.9482711966419275
+      }
+    },
+    "mlp": {
+      "resistance_mohm": 50.45080664371642,
+      "mae_mv": {
+        "step": 2.4788270876079355,
+        "last_100_ms_of_step": 1.9723469542569143,
+        "entire_sweep": 1.916753363690879
+      }
+    },
+    "training_mean": {
+      "resistance_mohm": 214.22592184861224,
+      "mae_mv": {
+        "step": 3.8586131794383354,
+        "last_100_ms_of_step": 4.578657653920831,
+        "entire_sweep": 2.9591507769257945
+      }
+    }
+  },
+  "sha256": {
+    "reports/predictions.csv": "6c2d94d2a4d933da980f9ce1a84ca64891992ea131d04120db5ab27c44cfd169",
+    "configs/milestone_c.json": "afcf89af38530a020077d9e527f68b40df20819961ce5775e594dadce8d57886",
+    "datasets/paired_cells.json": "cad265d13d0202f5fe1b435e54fd6d555c3e9e9bb75762fc23a402f41656bfb6",
+    "datasets/specimen_examples.json": "65399486225c210af382c5c11280eea4c3eafa8aded0e61f330dd56070749664"
+  }
+}

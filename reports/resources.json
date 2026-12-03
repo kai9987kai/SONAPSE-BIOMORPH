@@ -1,0 +1,23 @@
+{
+  "elapsed_seconds": 0.6978562000003876,
+  "peak_process_mib": 58.71484375,
+  "scope": "Load, fit, calibration, testing, profiling and writing benchmark files; excludes source acquisition and browser.",
+  "latency_all_five_predictions": {
+    "1": {
+      "median_ms": 0.1409,
+      "repeats": 50
+    },
+    "108": {
+      "median_ms": 0.2288,
+      "repeats": 50
+    }
+  },
+  "blas_threads": 1,
+  "python": "3.12.10",
+  "numpy": "2.4.3",
+  "platform": "Windows-11-10.0.28120-SP0",
+  "machine": "AMD64",
+  "processor": "ARMv8 (64-bit) Family 8 Model 1 Revision 201, Qualcomm Technologies Inc",
+  "data_bytes": 363865,
+  "checkpoint_bytes": 39092
+}

@@ -1,0 +1,431 @@
+{
+  "schema_version": "1.0",
+  "audit_date": "2026-12-02",
+  "scope": "Historical source-task evidence reviewed before the Milestone C implementation. Independent seed panels within the same research programme do not establish independent-laboratory replication or transfer to biological data.",
+  "missing_value_convention": "null means unavailable or inapplicable in the cited evidence. It does not denote zero.",
+  "classes": [
+    "replicated positive evidence",
+    "preliminary positive evidence",
+    "mixed or context-dependent evidence",
+    "inconclusive",
+    "negative evidence",
+    "unimplemented or speculative"
+  ],
+  "banks": [
+    {
+      "repository": "https://github.com/kai9987kai/SUPERMIX-central",
+      "commit": "a305d3a0e476f590b33a84de5a442cafb09abfdd",
+      "index": "RESEARCH_INDEX.md"
+    },
+    {
+      "repository": "https://github.com/kai9987kai/SONAPSE-central",
+      "commit": "32a69fe352ef77aaf5cad515bbe5e164ff48be9d",
+      "index": "RESEARCH_INDEX.md"
+    }
+  ],
+  "mechanisms": [
+    {
+      "id": "tether-reliability",
+      "classification": "replicated positive evidence",
+      "source_repository": "https://github.com/kai9987kai/Supermix-Tether",
+      "commit": "5edc921e94265dbb68d1a37bd989e3f45f01dbbd",
+      "implementation_location": "tether/model.py#TetherReceiver",
+      "evidence": [
+        "https://github.com/kai9987kai/Supermix-Tether/blob/5edc921e94265dbb68d1a37bd989e3f45f01dbbd/docs/results.md",
+        "https://github.com/kai9987kai/SUPERMIX-central/blob/a305d3a0e476f590b33a84de5a442cafb09abfdd/research/campaign_iv/reports/CAMPAIGN_IV_SCIENTIFIC_RESULTS.md"
+      ],
+      "hypothesis": "Intrinsic features of expert posteriors and counterfactual training help identify a surviving source under correlated expert damage.",
+      "configuration": "Historical v2 confirmation. Seven arms, 360 held-out digit images, 512 tasks per condition. Two of three experts corrupted in damage_two.",
+      "baseline_performance": {
+        "arm": "iit",
+        "accuracy": 0.8076
+      },
+      "experimental_performance": {
+        "arm": "tether",
+        "accuracy": 0.9775
+      },
+      "effect_size": {
+        "unit": "percentage points of accuracy",
+        "estimate": 16.99
+      },
+      "uncertainty": {
+        "method": "source paired seed bootstrap",
+        "confidence": 0.95,
+        "interval": [
+          12.43,
+          21.44
+        ]
+      },
+      "independent_seeds": 8,
+      "replication_status": "Later 8-seed panel on a new digit partition reported +11.9 points [7.6, 16.5] on worst recoverable condition; a different endpoint.",
+      "computational_cost": "Seven arms over seeds 101 through 108; matched test tasks. Per-arm elapsed time unavailable here.",
+      "known_failure_modes": [
+        "All experts can agree on the same fabricated answer.",
+        "Clean paired CI spans zero.",
+        "The posterior-tail signature can change under natural errors."
+      ],
+      "compatibility_requirements": "The native receiver expects multiple digit posterior distributions and paired counterfactual views.",
+      "scientific_limitations": "This evidence concerns digit tasks with injected faults. Trained weights, native input types and effect size do not transfer directly to neuronal feature regression.",
+      "proposed_application": "Test validation-derived specialist reliability as an optional regression analogue against identical uniformly combined specialists.",
+      "decision": "optional analogue"
+    },
+    {
+      "id": "tether-independent-channel",
+      "classification": "preliminary positive evidence",
+      "source_repository": "https://github.com/kai9987kai/SUPERMIX-central",
+      "commit": "a305d3a0e476f590b33a84de5a442cafb09abfdd",
+      "implementation_location": "research/campaign_iv/tether_ii.py",
+      "evidence": [
+        "https://github.com/kai9987kai/SUPERMIX-central/blob/a305d3a0e476f590b33a84de5a442cafb09abfdd/research/campaign_v/reports/pilot_tether2_seed701.json",
+        "https://github.com/kai9987kai/SUPERMIX-central/blob/a305d3a0e476f590b33a84de5a442cafb09abfdd/research/campaign_v/reports/CAMPAIGN_V_SCIENTIFIC_RESULTS.md"
+      ],
+      "hypothesis": "Disagreement with an independent sensor can expose common-mode mistakes in all experts.",
+      "configuration": "Digit pilot, seed 701, partition 4271. Fabricated common-mode specialist posteriors. Thresholds fallback=0.6, recompute=0.5.",
+      "baseline_performance": {
+        "arm": "tether",
+        "accuracy": 0.009765625
+      },
+      "experimental_performance": {
+        "arm": "tether_fallback",
+        "accuracy": 0.90234375
+      },
+      "effect_size": {
+        "unit": "absolute accuracy",
+        "estimate": 0.892578125
+      },
+      "uncertainty": null,
+      "independent_seeds": 1,
+      "replication_status": "One published pilot. Seven additional seeds were queued in the pinned report.",
+      "computational_cost": "raw channel = 64x10 logistic regression per consulted row; ens_iit3 = 3 receivers",
+      "known_failure_modes": [
+        "Raw-only accuracy reaches 0.9551 in this condition. Confidence-triggered recomputation gives 0.0098."
+      ],
+      "compatibility_requirements": "A separately fitted sensor measuring the answer remains available at inference.",
+      "scientific_limitations": "A missing biological target cannot serve as its own fallback.",
+      "proposed_application": "Use as rationale for preserving channel identity and reporting failures.",
+      "decision": "defer fallback"
+    },
+    {
+      "id": "archimedes-grafts",
+      "classification": "preliminary positive evidence",
+      "source_repository": "https://github.com/kai9987kai/supermix-archimedes",
+      "commit": "1952cf1c92cb506fff60f9ee0c055c2365988e5e",
+      "implementation_location": "archimedes/src/archimedes_core.py",
+      "evidence": [
+        "https://github.com/kai9987kai/SUPERMIX-central/blob/a305d3a0e476f590b33a84de5a442cafb09abfdd/research/campaign_iii/reports/SHARED_RESEARCH_RESULTS.md",
+        "https://github.com/kai9987kai/SUPERMIX-central/blob/a305d3a0e476f590b33a84de5a442cafb09abfdd/research/campaign_iii/archimedes_heldout.py"
+      ],
+      "hypothesis": "Removing learned grafts changes held-out language prediction loss.",
+      "configuration": "Frozen checkpoint SHA-256 4d65bf77f5d0bd1402d82706dccd1e49a1eb64ccd9b669b27b2d53f761b9abe5. Paired forward passes on 200 rows per domain for math, code and omni.",
+      "baseline_performance": {
+        "arm": "skip_grafts",
+        "loss": 0.8201369808133071
+      },
+      "experimental_performance": {
+        "arm": "full",
+        "loss": 0.8175698013712341
+      },
+      "effect_size": {
+        "unit": "loss, full minus skip_grafts",
+        "estimate": -0.002567179442072908
+      },
+      "uncertainty": {
+        "method": "source paired row bootstrap; conditional on this checkpoint",
+        "confidence": 0.95,
+        "interval": [
+          -0.0037451591451341908,
+          -0.0013587184731538096
+        ]
+      },
+      "independent_seeds": null,
+      "replication_status": "One trained checkpoint. Rows are not independent training seeds. A replication was queued at the archived date.",
+      "computational_cost": "574.8 s on the source host.",
+      "known_failure_modes": [
+        "Omni subset interval includes zero.",
+        "Original fly experience log was unavailable for the native development split."
+      ],
+      "compatibility_requirements": "Compatible donor dimensionality, reader and checkpoint.",
+      "scientific_limitations": "A small improvement on language rows measures a different endpoint from biological cross-modal alignment.",
+      "proposed_application": "Evaluate a direct biological projection only if a paired training and validation cohort eventually supports it.",
+      "decision": "defer learned grafts"
+    },
+    {
+      "id": "context-prototype-routing",
+      "classification": "mixed or context-dependent evidence",
+      "source_repository": "https://github.com/kai9987kai/SUPERMIX-central",
+      "commit": "a305d3a0e476f590b33a84de5a442cafb09abfdd",
+      "implementation_location": "research/campaign_iii/expert_specialisation.py",
+      "evidence": [
+        "https://github.com/kai9987kai/SUPERMIX-central/blob/a305d3a0e476f590b33a84de5a442cafb09abfdd/research/campaign_iii/reports/effects.json",
+        "https://github.com/kai9987kai/SUPERMIX-central/blob/a305d3a0e476f590b33a84de5a442cafb09abfdd/research/campaign_iii/reports/CAMPAIGN_III_SCIENTIFIC_RESULTS.md"
+      ],
+      "hypothesis": "Context markers identify a beneficial specialist.",
+      "configuration": "Synthetic multimodal specialist study; test accuracy with markers intact, twelve paired seeds.",
+      "baseline_performance": {
+        "arm": "dense",
+        "accuracy": 0.39921875049670535
+      },
+      "experimental_performance": {
+        "arm": "true_proto",
+        "accuracy": 0.46276042113701504
+      },
+      "effect_size": {
+        "unit": "absolute accuracy",
+        "estimate": 0.06354167064030965
+      },
+      "uncertainty": {
+        "method": "paired seed bootstrap",
+        "confidence": 0.95,
+        "interval": [
+          0.04244792213042577,
+          0.08515624950329463
+        ]
+      },
+      "independent_seeds": 12,
+      "replication_status": "Fresh-seed comparison follows earlier routing experiments. Marker removal reverses the effect on unseen data.",
+      "computational_cost": "Identical source evaluation sets; routing work is additional to the dense specialist cost. No wall-time comparison extracted.",
+      "known_failure_modes": [
+        "Unsupervised prototypes and learned gates underperform dense specialists on this panel."
+      ],
+      "compatibility_requirements": "Meaningful context markers available at inference.",
+      "scientific_limitations": "Known domain markers confer privileged structure.",
+      "proposed_application": "Dispatch by observed modality type and availability. Leave learned routing off.",
+      "decision": "defer learned context routing"
+    },
+    {
+      "id": "oneiris-checkpoint-continuation",
+      "classification": "mixed or context-dependent evidence",
+      "source_repository": "https://github.com/kai9987kai/SONAPSE-central",
+      "commit": "32a69fe352ef77aaf5cad515bbe5e164ff48be9d",
+      "implementation_location": "research/campaign_iv/oneiris_long.py",
+      "evidence": [
+        "https://github.com/kai9987kai/SONAPSE-central/blob/32a69fe352ef77aaf5cad515bbe5e164ff48be9d/research/campaign_iv/reports/CAMPAIGN_IV_RESULTS.json",
+        "https://github.com/kai9987kai/SUPERMIX-central/blob/a305d3a0e476f590b33a84de5a442cafb09abfdd/research/campaign_v/reports/CAMPAIGN_V_SCIENTIFIC_RESULTS.md"
+      ],
+      "hypothesis": "A previously trained latent world model can reuse state to reduce next-step prediction error.",
+      "configuration": "Five seeds. Continue from 1,200 to 2,400 updates versus fresh 1,200 updates at matched marginal budget.",
+      "baseline_performance": {
+        "arm": "fresh@1200",
+        "first_error": 0.0018915070599177853
+      },
+      "experimental_performance": {
+        "arm": "continued@2400",
+        "first_error": 0.001553948307991959
+      },
+      "effect_size": {
+        "unit": "one-step error",
+        "estimate": -0.0003375587519258261
+      },
+      "uncertainty": {
+        "method": "paired seed bootstrap",
+        "confidence": 0.95,
+        "interval": [
+          -0.0004543985996861011,
+          -0.000260870938654989
+        ]
+      },
+      "independent_seeds": 5,
+      "replication_status": "Earlier continuation panel also improved short-horizon error. Same laboratory.",
+      "computational_cost": "1,200 marginal updates in each arm. Continued state already received 1,200 prior updates.",
+      "known_failure_modes": [
+        "Frame error plateaus and long-horizon drift is inconsistent. One-checkpoint planning pilot favored reactive control."
+      ],
+      "compatibility_requirements": "Actual time sequences and learned, resumable model state.",
+      "scientific_limitations": "Independent samples at a single biological observation time do not define transitions.",
+      "proposed_application": "Consider only for a future longitudinal series with a temporal holdout.",
+      "decision": "exclude from static inference"
+    },
+    {
+      "id": "recursion-dynamics",
+      "classification": "mixed or context-dependent evidence",
+      "source_repository": "https://github.com/kai9987kai/SONAPSE-RECURSION",
+      "commit": "67753d7bd0156a0722649794a1dad93d6142e768",
+      "implementation_location": "sonapse_recursion/host.py",
+      "evidence": [
+        "https://github.com/kai9987kai/SONAPSE-RECURSION/blob/67753d7bd0156a0722649794a1dad93d6142e768/docs/BENCHMARKS.md",
+        "https://github.com/kai9987kai/SUPERMIX-central/blob/a305d3a0e476f590b33a84de5a442cafb09abfdd/research/campaign_v/reports/CAMPAIGN_V_SCIENTIFIC_RESULTS.md"
+      ],
+      "hypothesis": "A recurrent transition model improves autonomous rollout relative to linear prediction.",
+      "configuration": "Synthetic LIF held-out rollouts, original panel seeds 0 through 7; diagnostic for a neural simulator.",
+      "baseline_performance": {
+        "arm": "linear",
+        "rmse": 0.29371
+      },
+      "experimental_performance": {
+        "arm": "autonomous",
+        "rmse": 7.8203
+      },
+      "effect_size": {
+        "unit": "RMSE, autonomous minus linear",
+        "estimate": 7.5266
+      },
+      "uncertainty": {
+        "method": "paired differences, 2,000 bootstrap draws",
+        "confidence": 0.95,
+        "interval": [
+          7.4259,
+          7.605
+        ]
+      },
+      "independent_seeds": 8,
+      "replication_status": "Later two-seed pilot also reported saturation in spiking systems; smooth synthetic families show the opposite ordering.",
+      "computational_cost": "Original suite totals 41 studies x 8 seeds. LIF marginal cost unavailable.",
+      "known_failure_modes": [
+        "Host saturation on spikes and collisions.",
+        "Closed-loop errors can increase."
+      ],
+      "compatibility_requirements": "Dynamical state samples and temporal evaluation.",
+      "scientific_limitations": "A positive result on a smooth trajectory cannot validate a neuron-specific dynamics model.",
+      "proposed_application": "Use measured feature predictions directly; any example dynamics must be separately labelled and tested.",
+      "decision": "exclude learned recurrent simulator"
+    },
+    {
+      "id": "experience-replay",
+      "classification": "replicated positive evidence",
+      "source_repository": "https://github.com/kai9987kai/SUPERMIX-central",
+      "commit": "a305d3a0e476f590b33a84de5a442cafb09abfdd",
+      "implementation_location": "research/campaign_iv/protection_real_digits.py",
+      "evidence": [
+        "https://github.com/kai9987kai/SUPERMIX-central/blob/a305d3a0e476f590b33a84de5a442cafb09abfdd/research/campaign_iv/reports/CAMPAIGN_IV_RESULTS.json",
+        "https://github.com/kai9987kai/SUPERMIX-central/blob/a305d3a0e476f590b33a84de5a442cafb09abfdd/research/campaign_iv/reports/BEST_SUPPORTED_MECHANISMS.md"
+      ],
+      "hypothesis": "Replaying old examples preserves accuracy across sequential learning tasks.",
+      "configuration": "Class-incremental split digits, replay ratio 0.5. Also assessed on permuted digits and synthetic task families.",
+      "baseline_performance": {
+        "arm": "none",
+        "mean_final_accuracy": 0.18547169811320757
+      },
+      "experimental_performance": {
+        "arm": "replay",
+        "mean_final_accuracy": 0.5443157412215747
+      },
+      "effect_size": {
+        "unit": "absolute accuracy",
+        "estimate": 0.35884404310836715
+      },
+      "uncertainty": {
+        "method": "paired seed bootstrap",
+        "confidence": 0.95,
+        "interval": [
+          0.31692118810865566,
+          0.3931999179376711
+        ]
+      },
+      "independent_seeds": 10,
+      "replication_status": "10/10 seeds on each of split and permuted digits; synthetic trade-off frontier also favored replay.",
+      "computational_cost": "Buffer of 20 per class in the real digits assay.",
+      "known_failure_modes": [
+        "Replay consumes storage and access to prior examples."
+      ],
+      "compatibility_requirements": "Sequentially arriving labelled tasks and explicit retention budget.",
+      "scientific_limitations": "No task sequence exists in this static cohort.",
+      "proposed_application": "Reserve a matched forgetting test for future continual-learning data.",
+      "decision": "defer continual learning"
+    },
+    {
+      "id": "storage-constrained-generative-replay",
+      "classification": "preliminary positive evidence",
+      "source_repository": "https://github.com/kai9987kai/SONAPSE-central",
+      "commit": "32a69fe352ef77aaf5cad515bbe5e164ff48be9d",
+      "implementation_location": "research/campaign_iv/cl_constrained_replay.py",
+      "evidence": [
+        "https://github.com/kai9987kai/SUPERMIX-central/blob/a305d3a0e476f590b33a84de5a442cafb09abfdd/research/campaign_v/reports/CAMPAIGN_V_SCIENTIFIC_RESULTS.md"
+      ],
+      "hypothesis": "A per-class statistical memory retains more accuracy per stored float than sample replay.",
+      "configuration": "One-seed split-digits pilot. Compare with raw replay at equal storage.",
+      "baseline_performance": {
+        "arm": "raw_equal_storage",
+        "accuracy": 0.435
+      },
+      "experimental_performance": {
+        "arm": "per_class_gaussian",
+        "accuracy": 0.623
+      },
+      "effect_size": {
+        "unit": "absolute accuracy",
+        "estimate": 0.188
+      },
+      "uncertainty": null,
+      "independent_seeds": 1,
+      "replication_status": "Pilot only; queued panel does not supply measurements.",
+      "computational_cost": "1,280 stored floats in the Gaussian arm.",
+      "known_failure_modes": [
+        "Per-class means and variances discard multimodal structure."
+      ],
+      "compatibility_requirements": "Sequential labelled examples; fixed storage definition.",
+      "scientific_limitations": "Storage-normalized digits performance does not establish preservation of neuronal phenotypes.",
+      "proposed_application": "Reserve for a consented future sequence of tasks.",
+      "decision": "defer"
+    },
+    {
+      "id": "scx-persistence",
+      "classification": "inconclusive",
+      "source_repository": "https://github.com/kai9987kai/SONAPSE-SCX",
+      "commit": "2c836e2b4fd18bf5999039e5376dbf1b841b054a",
+      "implementation_location": "src/sonapse_scx/storage.py",
+      "evidence": [
+        "https://github.com/kai9987kai/SONAPSE-central/blob/32a69fe352ef77aaf5cad515bbe5e164ff48be9d/research/campaign_iii/reports/SONAPSE_CORE_RESULTS.md",
+        "https://github.com/kai9987kai/SONAPSE-SCX/blob/2c836e2b4fd18bf5999039e5376dbf1b841b054a/examples/checkpoint_continuation.py"
+      ],
+      "hypothesis": "A portable connectome and state archive supports exact recovery of scientific outputs.",
+      "configuration": "Native experiments A through J rerun. Eight numerically identical outputs; two differed only in storage benchmarks.",
+      "baseline_performance": null,
+      "experimental_performance": null,
+      "effect_size": null,
+      "uncertainty": null,
+      "independent_seeds": null,
+      "replication_status": "Engineering reproduction of scientific content. A predictive-advantage comparison is absent.",
+      "computational_cost": "Storage bytes and timing depend on platform and compression.",
+      "known_failure_modes": [
+        "Performance measurements depend on library version."
+      ],
+      "compatibility_requirements": "SCX logical tree, graph state, optional storage backends.",
+      "scientific_limitations": "Serialization fidelity is an engineering property; it cannot establish improved biological prediction.",
+      "proposed_application": "Retain provenance and replayable model state. SCX interchange requires actual connectome input.",
+      "decision": "defer format integration"
+    },
+    {
+      "id": "poseidon-aura",
+      "classification": "negative evidence",
+      "source_repository": "https://github.com/kai9987kai/SUPERMIX-central",
+      "commit": "a305d3a0e476f590b33a84de5a442cafb09abfdd",
+      "implementation_location": "research/campaign_iii/poseidon_stress.py",
+      "evidence": [
+        "https://github.com/kai9987kai/SUPERMIX-central/blob/a305d3a0e476f590b33a84de5a442cafb09abfdd/research/campaign_iii/reports/effects.json"
+      ],
+      "hypothesis": "Controller overlay improves survival in the simulated scarcity benchmark.",
+      "configuration": "AURA versus core at scarcity 1.0 across 32 paired runs.",
+      "baseline_performance": {
+        "arm": "core",
+        "survival": 1.0
+      },
+      "experimental_performance": {
+        "arm": "aura",
+        "survival": 1.0
+      },
+      "effect_size": {
+        "unit": "survival",
+        "estimate": 0.0
+      },
+      "uncertainty": {
+        "method": "paired seed bootstrap",
+        "confidence": 0.95,
+        "interval": [
+          0.0,
+          0.0
+        ]
+      },
+      "independent_seeds": 32,
+      "replication_status": "Ceiling result on the selected endpoint.",
+      "computational_cost": "Paired worlds; marginal processing cost unavailable.",
+      "known_failure_modes": [
+        "Survival saturates."
+      ],
+      "compatibility_requirements": "A sequential interactive environment and hazard model.",
+      "scientific_limitations": "Static paired neurons cannot be used as embodied trials.",
+      "proposed_application": "Defer controller evaluation to the explicitly separate embodied milestone.",
+      "decision": "exclude controller"
+    }
+  ],
+  "interpretation": "Reported intervals, endpoints and signs are local to each experiment. No cross-study pooling. The neurally paired benchmark supplies the only direct evidence for this release."
+}

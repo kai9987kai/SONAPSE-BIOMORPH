@@ -1,0 +1,461 @@
+{
+  "schema_version": "1.0",
+  "audit_date": "2026-12-02",
+  "scope": "Small source and archival metadata audit. Historical results are reported by their authors; these experiments were not rerun for this release. Commits identify inspected snapshots.",
+  "sources": {
+    "central_indexes": [
+      "https://github.com/kai9987kai/SUPERMIX-central/blob/a305d3a0e476f590b33a84de5a442cafb09abfdd/RESEARCH_INDEX.md",
+      "https://github.com/kai9987kai/SONAPSE-central/blob/32a69fe352ef77aaf5cad515bbe5e164ff48be9d/RESEARCH_INDEX.md"
+    ],
+    "central_reports": [
+      "https://github.com/kai9987kai/SUPERMIX-central/blob/a305d3a0e476f590b33a84de5a442cafb09abfdd/research/campaign_iii/reports/REPOSITORY_EVIDENCE_COMPLETION.csv",
+      "https://github.com/kai9987kai/SUPERMIX-central/blob/a305d3a0e476f590b33a84de5a442cafb09abfdd/research/campaign_iii/reports/SHARED_RESEARCH_RESULTS.md",
+      "https://github.com/kai9987kai/SUPERMIX-central/blob/a305d3a0e476f590b33a84de5a442cafb09abfdd/research/campaign_iii/reports/SONAPSE_CORE_RESULTS.md",
+      "https://github.com/kai9987kai/SUPERMIX-central/blob/a305d3a0e476f590b33a84de5a442cafb09abfdd/research/campaign_iii/reports/SUPERMIX_BREADTH_RESULTS.md",
+      "https://github.com/kai9987kai/SUPERMIX-central/blob/a305d3a0e476f590b33a84de5a442cafb09abfdd/research/campaign_iv/reports/CAMPAIGN_IV_SCIENTIFIC_RESULTS.md",
+      "https://github.com/kai9987kai/SUPERMIX-central/blob/a305d3a0e476f590b33a84de5a442cafb09abfdd/research/campaign_v/reports/CAMPAIGN_V_SCIENTIFIC_RESULTS.md"
+    ],
+    "github_owner": "https://github.com/kai9987kai",
+    "hf_owner": "https://huggingface.co/Kai9987kai",
+    "local_archive": "Desktop/kjk contains the central clones, data/cache/repos, data/evidence, data/reports and data/registry. These paths are audit context only."
+  },
+  "projects": [
+    {
+      "repository": "Supermix-Poseidon",
+      "url": "https://github.com/kai9987kai/Supermix-Poseidon",
+      "commit": "b92654eec10ed54598bc48e21394875e055aba38",
+      "implementation": "poseidon/active_inference.py",
+      "pinned_source": "https://github.com/kai9987kai/Supermix-Poseidon/blob/b92654eec10ed54598bc48e21394875e055aba38/poseidon/active_inference.py",
+      "source_sha256": "8ac35c147ec103a2eaeb5fd7abc4d2f1517e3f72ccaab0f04e638f7be231b7b9",
+      "audit_method": "Inspected committed source from local Git object database",
+      "finding": "World-model control and adaptation. Campaign III reported no AURA survival gain at scarcity 1.0.",
+      "central_ledger": {
+        "campaign": "III",
+        "historical_status": "historical_research_recovered",
+        "execution_status": "scientific_execution_complete"
+      }
+    },
+    {
+      "repository": "Supermix-Tether",
+      "url": "https://github.com/kai9987kai/Supermix-Tether",
+      "commit": "5edc921e94265dbb68d1a37bd989e3f45f01dbbd",
+      "implementation": "tether/model.py",
+      "pinned_source": "https://github.com/kai9987kai/Supermix-Tether/blob/5edc921e94265dbb68d1a37bd989e3f45f01dbbd/tether/model.py",
+      "source_sha256": "736fb81ef0338dc31521ce78cf81d71e9de6bde7019a880e90d28719d00d471f",
+      "audit_method": "Inspected committed source from local Git object database",
+      "finding": "Specialist reliability on corrupted digit posteriors. See mechanism record.",
+      "central_ledger": {
+        "campaign": "III",
+        "historical_status": "historical_research_recovered",
+        "execution_status": "scientific_execution_complete"
+      }
+    },
+    {
+      "repository": "supermix-archimedes",
+      "url": "https://github.com/kai9987kai/supermix-archimedes",
+      "commit": "1952cf1c92cb506fff60f9ee0c055c2365988e5e",
+      "implementation": "archimedes/src/archimedes_core.py",
+      "pinned_source": "https://github.com/kai9987kai/supermix-archimedes/blob/1952cf1c92cb506fff60f9ee0c055c2365988e5e/archimedes/src/archimedes_core.py",
+      "source_sha256": "15dbba8b20b53dc3aa1b239b2acef878a9b3113f49c667a4d80823d1665b8c25",
+      "audit_method": "Inspected committed source from local Git object database",
+      "finding": "Checkpoint grafts improve text loss slightly on one paired row panel.",
+      "central_ledger": {
+        "campaign": "III",
+        "historical_status": "historical_research_recovered",
+        "execution_status": "scientific_pilot_only"
+      }
+    },
+    {
+      "repository": "Supermix-Aether",
+      "url": "https://github.com/kai9987kai/Supermix-Aether",
+      "commit": "d0c8411ddcdeced5fc5a60b3738ab36903d5ba7d",
+      "implementation": "aether/experiments/study.py",
+      "pinned_source": "https://github.com/kai9987kai/Supermix-Aether/blob/d0c8411ddcdeced5fc5a60b3738ab36903d5ba7d/aether/experiments/study.py",
+      "source_sha256": "46e8525188f2563421a3b419960bf99e66cdb3568f77f955bd15ce69fc0bba93",
+      "audit_method": "Inspected committed source from local Git object database",
+      "finding": "Simulated navigation and channel perturbation study. Historical pilot provides task-specific evidence.",
+      "central_ledger": {
+        "campaign": "III",
+        "historical_status": "historical_research_recovered",
+        "execution_status": "scientific_execution_complete"
+      }
+    },
+    {
+      "repository": "Supermix-expanse",
+      "url": "https://github.com/kai9987kai/Supermix-expanse",
+      "commit": "3fd091e9cc3387b2c17da5ce7514831d77e2af44",
+      "implementation": "expanse/eval_expanse.py",
+      "pinned_source": "https://github.com/kai9987kai/Supermix-expanse/blob/3fd091e9cc3387b2c17da5ce7514831d77e2af44/expanse/eval_expanse.py",
+      "source_sha256": "27db36c197cd5facb79b0bbb6a8392d34bcf73f732a9df9759e70ab65dcb50bb",
+      "audit_method": "Inspected committed source from local Git object database",
+      "finding": "Trained-model evaluation entry point; independent v1 evaluation listed as designed in Campaign V.",
+      "central_ledger": {
+        "campaign": "III",
+        "historical_status": "historical_research_recovered",
+        "execution_status": "scientific_pilot_only"
+      }
+    },
+    {
+      "repository": "Supermix-Expanse-v2",
+      "url": "https://github.com/kai9987kai/Supermix-Expanse-v2",
+      "commit": "33e38a279c86bccdb1e5680f15f193d61a3f71cb",
+      "implementation": "expanse/cns_lab/bench_connectome.py",
+      "pinned_source": "https://github.com/kai9987kai/Supermix-Expanse-v2/blob/33e38a279c86bccdb1e5680f15f193d61a3f71cb/expanse/cns_lab/bench_connectome.py",
+      "source_sha256": "36de6bdff0c93f8421ac37466193fd0278dff3070b71a794be4a12e6c65e609a",
+      "audit_method": "Inspected committed source from local Git object database",
+      "finding": "Three fresh seeds missed the prespecified 0.25% threshold for an improvement over shuffled wiring.",
+      "central_ledger": {
+        "campaign": "III",
+        "historical_status": "historical_research_recovered",
+        "execution_status": "scientific_execution_complete"
+      }
+    },
+    {
+      "repository": "SONAPSE-CONNECTOME",
+      "url": "https://github.com/kai9987kai/SONAPSE-CONNECTOME",
+      "commit": "a2be712a4fe0dac8e360069edc7740b4e9e37595",
+      "implementation": "scripts/run_experiment.py",
+      "pinned_source": "https://github.com/kai9987kai/SONAPSE-CONNECTOME/blob/a2be712a4fe0dac8e360069edc7740b4e9e37595/scripts/run_experiment.py",
+      "source_sha256": "a340a22889fc555c2a9348b2a341fbc1cf50f3ffaf25e29c9c04f3a1e4bf040c",
+      "audit_method": "Inspected committed source from local Git object database",
+      "finding": "Graph simulations; Campaign III reproduced archived numerical results and found several seed-dependent effects.",
+      "central_ledger": {
+        "campaign": "III",
+        "historical_status": "historical_research_recovered",
+        "execution_status": "scientific_execution_complete"
+      }
+    },
+    {
+      "repository": "SONAPSE-ORIGIN",
+      "url": "https://github.com/kai9987kai/SONAPSE-ORIGIN",
+      "commit": "888b4ea187e9081efc307ecf30f5a2f8d2bab829",
+      "implementation": "sonapse_origin/adapters/model_router.py",
+      "pinned_source": "https://github.com/kai9987kai/SONAPSE-ORIGIN/blob/888b4ea187e9081efc307ecf30f5a2f8d2bab829/sonapse_origin/adapters/model_router.py",
+      "source_sha256": "1eb66ff92575479e47e5346b483f497862eeb187b4550e7c1e0f17b606881460",
+      "audit_method": "Inspected committed source from local Git object database",
+      "finding": "Synthetic model-routing and experimental suite. Some contrasts are separable by construction.",
+      "central_ledger": {
+        "campaign": "III",
+        "historical_status": "historical_research_recovered",
+        "execution_status": "scientific_pilot_only"
+      }
+    },
+    {
+      "repository": "SONAPSE-RECURSION",
+      "url": "https://github.com/kai9987kai/SONAPSE-RECURSION",
+      "commit": "67753d7bd0156a0722649794a1dad93d6142e768",
+      "implementation": "sonapse_recursion/host.py",
+      "pinned_source": "https://github.com/kai9987kai/SONAPSE-RECURSION/blob/67753d7bd0156a0722649794a1dad93d6142e768/sonapse_recursion/host.py",
+      "source_sha256": "3f581387983983f89fc18652f47907c381be9d22c18596ef110319fb073b06cd",
+      "audit_method": "Inspected committed source from local Git object database",
+      "finding": "Recurrent dynamics prediction; sign of the benefit varies by dynamics family.",
+      "central_ledger": {
+        "campaign": "III",
+        "historical_status": "historical_research_recovered",
+        "execution_status": "scientific_pilot_only"
+      }
+    },
+    {
+      "repository": "SONAPSE-ONEIRIS",
+      "url": "https://github.com/kai9987kai/SONAPSE-ONEIRIS",
+      "commit": "941675510fc2b5bec17d763f97f879a3acdd1736",
+      "implementation": "sonapse_oneiris/model.py",
+      "pinned_source": "https://github.com/kai9987kai/SONAPSE-ONEIRIS/blob/941675510fc2b5bec17d763f97f879a3acdd1736/sonapse_oneiris/model.py",
+      "source_sha256": "52bb851d2b098a177852040984812521caaee835d27f5d2de99b6eb3003a49f0",
+      "audit_method": "Inspected committed source from local Git object database",
+      "finding": "Resumable synthetic world model. One-step improvement and long-horizon plateaus coexist.",
+      "central_ledger": {
+        "campaign": "III",
+        "historical_status": "historical_research_recovered",
+        "execution_status": "scientific_execution_complete"
+      }
+    },
+    {
+      "repository": "SONAPSE-MORPHOGENESIS",
+      "url": "https://github.com/kai9987kai/SONAPSE-MORPHOGENESIS",
+      "commit": "3c1975baac0b2dc44a40d5be3e561885cb518bf2",
+      "implementation": "scripts/run_morphogenesis_experiments.py",
+      "pinned_source": "https://github.com/kai9987kai/SONAPSE-MORPHOGENESIS/blob/3c1975baac0b2dc44a40d5be3e561885cb518bf2/scripts/run_morphogenesis_experiments.py",
+      "source_sha256": "3a9c8ebbd22122400309921c7cd40a8124c76353ff5a2d4db74508632ae17c23",
+      "audit_method": "Inspected committed source from local Git object database",
+      "finding": "Deterministic 11-module suite. Historical archive reproduced at its generation revision.",
+      "central_ledger": {
+        "campaign": "III",
+        "historical_status": "historical_research_recovered",
+        "execution_status": "scientific_pilot_only"
+      }
+    },
+    {
+      "repository": "SONAPSE-FRACTAL",
+      "url": "https://github.com/kai9987kai/SONAPSE-FRACTAL",
+      "commit": "34350b3813675bbe717de05ea559c489c7989436",
+      "implementation": "sonapse_embodied_world_lab.html",
+      "pinned_source": "https://github.com/kai9987kai/SONAPSE-FRACTAL/blob/34350b3813675bbe717de05ea559c489c7989436/sonapse_embodied_world_lab.html",
+      "source_sha256": "63d18c4307916f7dd7a0994cd761986ba263dcc96e92483ea2da89943b7d87ae",
+      "audit_method": "Inspected committed source from local Git object database",
+      "finding": "Interactive embodied world. Ten default-setting worlds show negligible resource collection.",
+      "central_ledger": {
+        "campaign": "III",
+        "historical_status": "no_historical_data_recorded",
+        "execution_status": "scientific_pilot_only"
+      }
+    },
+    {
+      "repository": "SONAPSE-SCX",
+      "url": "https://github.com/kai9987kai/SONAPSE-SCX",
+      "commit": "2c836e2b4fd18bf5999039e5376dbf1b841b054a",
+      "implementation": "src/sonapse_scx/storage.py",
+      "pinned_source": "https://github.com/kai9987kai/SONAPSE-SCX/blob/2c836e2b4fd18bf5999039e5376dbf1b841b054a/src/sonapse_scx/storage.py",
+      "source_sha256": "1c908c939770e09cf0578ac06f021a0b8254d3ee5b943712dc793b7881f11c27",
+      "audit_method": "Inspected committed source from local Git object database",
+      "finding": "Typed graph and state persistence; native experiments A through J reran, with timing and compressed size differences.",
+      "central_ledger": {
+        "campaign": "III",
+        "historical_status": "historical_research_recovered",
+        "execution_status": "scientific_pilot_only"
+      }
+    },
+    {
+      "repository": "Evo-OMEGA",
+      "url": "https://github.com/kai9987kai/Evo-OMEGA",
+      "commit": "c343e7be2eeaff50e634966549d51cd34af3c54c",
+      "implementation": "api/runtime.py",
+      "pinned_source": "https://github.com/kai9987kai/Evo-OMEGA/blob/c343e7be2eeaff50e634966549d51cd34af3c54c/api/runtime.py",
+      "source_sha256": "e85aa9b676f1d0ad24230396a7eb5373144118eb0c317d156471d1c635519bc4",
+      "audit_method": "Inspected committed source from local Git object database",
+      "finding": "Runtime and experimental tracking; confirmatory panel listed as queued in Campaign V.",
+      "central_ledger": {
+        "campaign": "III",
+        "historical_status": "no_historical_data_recorded",
+        "execution_status": "scientific_execution_complete"
+      }
+    },
+    {
+      "repository": "NEUROWEAVE-LAB",
+      "url": "https://github.com/kai9987kai/NEUROWEAVE-LAB",
+      "commit": "65291a02245bd5c1b411232645d20c12cdd6738b",
+      "implementation": "index.html",
+      "pinned_source": "https://github.com/kai9987kai/NEUROWEAVE-LAB/blob/65291a02245bd5c1b411232645d20c12cdd6738b/index.html",
+      "source_sha256": "ebde85d595c07821f6dc07ef0847caa40387c1e4ecbe34816158865ac3df97da",
+      "audit_method": "Inspected committed source from local Git object database",
+      "finding": "Browser laboratory. Default eight-seed synthetic task near chance.",
+      "central_ledger": {
+        "campaign": "III",
+        "historical_status": "no_historical_data_recorded",
+        "execution_status": "scientific_pilot_only"
+      }
+    },
+    {
+      "repository": "NEUROWEAVE-N1",
+      "url": "https://github.com/kai9987kai/NEUROWEAVE-N1",
+      "commit": "1588d0ce0c910932bf74d4190251ce9957ad2ae8",
+      "implementation": "src/neuroweave_n1/circuits.py",
+      "pinned_source": "https://github.com/kai9987kai/NEUROWEAVE-N1/blob/1588d0ce0c910932bf74d4190251ce9957ad2ae8/src/neuroweave_n1/circuits.py",
+      "source_sha256": "8b5b0964de13e40e3c94253299e9b5fb62e00280ebe42039f7f5b6983f628895",
+      "audit_method": "Inspected committed source from local Git object database",
+      "finding": "Neuromorphic circuit simulation. The central rerun reproduced scientific fields of its native eight-seed panel.",
+      "central_ledger": {
+        "campaign": "III",
+        "historical_status": "historical_research_recovered",
+        "execution_status": "scientific_pilot_only"
+      }
+    },
+    {
+      "repository": "NEUROGRAFT",
+      "url": "https://github.com/kai9987kai/NEUROGRAFT",
+      "commit": "8c2444bc037e9c7eecd8c5177605bd0f70ca0edd",
+      "implementation": "neurograft/replay.py",
+      "pinned_source": "https://github.com/kai9987kai/NEUROGRAFT/blob/8c2444bc037e9c7eecd8c5177605bd0f70ca0edd/neurograft/replay.py",
+      "source_sha256": "8209669cb693910c7f02f7b6b9a88ad85d01629d1ce1b74cb25ceaafe2b719e6",
+      "audit_method": "Inspected committed source from local Git object database",
+      "finding": "Prioritized replay improved simulated value-error sample efficiency on an eight-fresh-seed panel.",
+      "central_ledger": {
+        "campaign": "III",
+        "historical_status": "historical_research_recovered",
+        "execution_status": "scientific_pilot_only"
+      }
+    },
+    {
+      "repository": "NEURO-VIRTUAL",
+      "url": "https://github.com/kai9987kai/NEURO-VIRTUAL",
+      "commit": "02d32196504b97a2ea6b32007d2b16e24d14de4a",
+      "implementation": "src/neuro_virtual/storage.py",
+      "pinned_source": "https://github.com/kai9987kai/NEURO-VIRTUAL/blob/02d32196504b97a2ea6b32007d2b16e24d14de4a/src/neuro_virtual/storage.py",
+      "source_sha256": "4f6618263ec0208ac075859f1f75c5b7c6c91244c6852383945169aadbcb4c98",
+      "audit_method": "Inspected committed source from local Git object database",
+      "finding": "State persistence for simulated virtual machines and circuits. Five-seed primary numerical fields reproduced.",
+      "central_ledger": {
+        "campaign": "III",
+        "historical_status": "historical_research_recovered",
+        "execution_status": "scientific_pilot_only"
+      }
+    },
+    {
+      "repository": "GenesisEngine",
+      "url": "https://github.com/kai9987kai/GenesisEngine",
+      "commit": "a43099ef21e91b75b812e3eb883cb4f3813ab7c7",
+      "implementation": "src/genesis/development.py",
+      "pinned_source": "https://github.com/kai9987kai/GenesisEngine/blob/a43099ef21e91b75b812e3eb883cb4f3813ab7c7/src/genesis/development.py",
+      "source_sha256": "a48ec60f752123afc43e9eecd2d990bf1292e4377a72c13190dbdfc653084d81",
+      "audit_method": "Inspected committed source from local Git object database",
+      "finding": "Developmental agent simulator. Campaign V short controlled-foraging pilot covered three generations.",
+      "central_ledger": {
+        "campaign": "III",
+        "historical_status": "no_historical_data_recorded",
+        "execution_status": "scientific_execution_complete"
+      }
+    },
+    {
+      "repository": "FLY-DIAMOND-NEXUS",
+      "url": "https://github.com/kai9987kai/FLY-DIAMOND-NEXUS",
+      "commit": "0c8d4100b21d8889bacdef1a9c6dfc20b3424242",
+      "implementation": "DIAMOND-SIM-FLY/scripts/benchmark.cjs",
+      "pinned_source": "https://github.com/kai9987kai/FLY-DIAMOND-NEXUS/blob/0c8d4100b21d8889bacdef1a9c6dfc20b3424242/DIAMOND-SIM-FLY/scripts/benchmark.cjs",
+      "source_sha256": "5d0bb27bb9ce8f2637b760898b5edfd7f492ff2da4c0a5b3e79c88ac61b9ba5f",
+      "audit_method": "Inspected committed source from local Git object database",
+      "finding": "Embodied fly-inspired benchmarks. Two 20-seed panels favor the legacy over the upgraded 16B controller.",
+      "central_ledger": {
+        "campaign": "III",
+        "historical_status": "historical_research_recovered",
+        "execution_status": "scientific_execution_complete"
+      }
+    },
+    {
+      "repository": "DIAMOND-SIM",
+      "url": "https://github.com/kai9987kai/DIAMOND-SIM",
+      "commit": "174591bc171f8b2ecaf93396866f3b2694e01896",
+      "implementation": "scripts/benchmark.cjs",
+      "pinned_source": "https://github.com/kai9987kai/DIAMOND-SIM/blob/174591bc171f8b2ecaf93396866f3b2694e01896/scripts/benchmark.cjs",
+      "source_sha256": "fdf01ee9527d13f02d925f0e9d9064202aab958be51fa083cc8621244d27f3d8",
+      "audit_method": "Inspected committed source from local Git object database",
+      "finding": "Browser/environment and benchmark code, outside the neuronal feature task.",
+      "central_ledger": {
+        "campaign": "III",
+        "historical_status": "historical_research_recovered",
+        "execution_status": "scientific_execution_complete"
+      }
+    },
+    {
+      "repository": "Two-Soma-Neuron-Lab",
+      "url": "https://github.com/kai9987kai/Two-Soma-Neuron-Lab",
+      "commit": "d622687507db657f75a82a5a652f4ca7e910b1cd",
+      "implementation": "index.html",
+      "pinned_source": "https://github.com/kai9987kai/Two-Soma-Neuron-Lab/blob/d622687507db657f75a82a5a652f4ca7e910b1cd/index.html",
+      "source_sha256": "7a30a4df5597a9070334aac4d1f9c721193387931b6e6acd3396c14bc9f23dae",
+      "audit_method": "Inspected committed source from local Git object database",
+      "finding": "Browser comparison of soma variants. Held-out control panel was null, later replication found a regression.",
+      "central_ledger": {
+        "campaign": "III",
+        "historical_status": "no_historical_data_recorded",
+        "execution_status": "scientific_pilot_only"
+      }
+    },
+    {
+      "repository": "Graft-brain",
+      "url": "https://github.com/kai9987kai/Graft-brain",
+      "commit": "0c00b3c08f8389a4073a28238c4beaf4bca39e3c",
+      "implementation": "graftbrain/graft.py",
+      "pinned_source": "https://github.com/kai9987kai/Graft-brain/blob/0c00b3c08f8389a4073a28238c4beaf4bca39e3c/graftbrain/graft.py",
+      "source_sha256": "8663492e63645cd88669503c1c7a1ec051be2d736fe416c8f9d7128617e5df85",
+      "audit_method": "Inspected committed source from local Git object database",
+      "finding": "Synthetic graft graphs. Three training-curriculum world seeds produced mixed eight-graft vs single-graft returns.",
+      "central_ledger": {
+        "campaign": "III",
+        "historical_status": "historical_research_recovered",
+        "execution_status": "scientific_execution_complete"
+      }
+    },
+    {
+      "repository": "CausalTrace-Lab",
+      "url": "https://github.com/kai9987kai/CausalTrace-Lab",
+      "commit": "dc6ec92b6adba2bca281bb5ed2ab6d2c32794766",
+      "implementation": "index.html",
+      "pinned_source": "https://github.com/kai9987kai/CausalTrace-Lab/blob/dc6ec92b6adba2bca281bb5ed2ab6d2c32794766/index.html",
+      "source_sha256": "eb407ad4443c563f596b56f8de75eb8e2086cc38cf405902e552d96d0ae7781c",
+      "audit_method": "Inspected committed source from local Git object database",
+      "finding": "Separate causal analysis instrument. The owner has a project under this name; identity with CausalScope is unverified.",
+      "central_ledger": {
+        "campaign": "III",
+        "historical_status": "historical_research_recovered",
+        "execution_status": "scientific_pilot_only"
+      }
+    },
+    {
+      "repository": "NexusBioTwin",
+      "url": "https://github.com/kai9987kai/NexusBioTwin",
+      "commit": "c5e1bc20234dbd806a5e6c62d95d36af105402b5",
+      "implementation": "src/nexusbiotwin/compiler.py",
+      "pinned_source": "https://github.com/kai9987kai/NexusBioTwin/blob/c5e1bc20234dbd806a5e6c62d95d36af105402b5/src/nexusbiotwin/compiler.py",
+      "audit_method": "GitHub API commit and tree plus pinned raw source excerpt",
+      "finding": "Mission and stage compiler with research links. No paired neuronal predictive benchmark located."
+    },
+    {
+      "repository": "sonapse-evo",
+      "url": "https://github.com/kai9987kai/sonapse-evo",
+      "commit": "eb498fba40564df88d777dd4aa3c5abe09252590",
+      "implementation": "src/sonapse_evo/contracts/evidence.py",
+      "pinned_source": "https://github.com/kai9987kai/sonapse-evo/blob/eb498fba40564df88d777dd4aa3c5abe09252590/src/sonapse_evo/contracts/evidence.py",
+      "audit_method": "GitHub API commit and tree plus pinned raw source excerpt",
+      "finding": "Evidence-tier contracts distinguish simulation and paired experiments; Campaign V repair was listed as designed."
+    },
+    {
+      "repository": "NEUROWEAVE-ANALOG",
+      "url": "https://github.com/kai9987kai/NEUROWEAVE-ANALOG",
+      "commit": "2882133116cddbd6e03025d15833988a78e1d616",
+      "implementation": "README.md",
+      "pinned_source": "https://github.com/kai9987kai/NEUROWEAVE-ANALOG/blob/2882133116cddbd6e03025d15833988a78e1d616/README.md",
+      "audit_method": "GitHub API commit and tree plus pinned raw source excerpt",
+      "finding": "Author labels this a pre-prototype hardware specification. No validated physical implementation identified."
+    },
+    {
+      "repository": "TETHER-II",
+      "url": "https://github.com/kai9987kai/SUPERMIX-central",
+      "commit": "a305d3a0e476f590b33a84de5a442cafb09abfdd",
+      "implementation": "research/campaign_iv/tether_ii.py",
+      "pinned_source": "https://github.com/kai9987kai/SUPERMIX-central/blob/a305d3a0e476f590b33a84de5a442cafb09abfdd/research/campaign_iv/tether_ii.py",
+      "audit_method": "Central study script and committed report",
+      "finding": "Campaign driver and one-seed pilot archived within both central trees. Direct same-name repository endpoint returned 404."
+    },
+    {
+      "repository": "Constrained-replay continual-learning study",
+      "url": "https://github.com/kai9987kai/SONAPSE-central",
+      "commit": "32a69fe352ef77aaf5cad515bbe5e164ff48be9d",
+      "implementation": "research/campaign_iv/cl_constrained_replay.py",
+      "pinned_source": "https://github.com/kai9987kai/SONAPSE-central/blob/32a69fe352ef77aaf5cad515bbe5e164ff48be9d/research/campaign_iv/cl_constrained_replay.py",
+      "audit_method": "Central study script and committed report",
+      "finding": "Substrate- and storage-controlled replay study with one-seed Campaign V pilot."
+    },
+    {
+      "repository": "SONAPSE-NEXUS",
+      "url": "https://github.com/kai9987kai/SONAPSE-NEXUS",
+      "commit": null,
+      "implementation": null,
+      "audit_method": "Owner GitHub exact-name REST request (HTTP 404) and local central repository catalog search",
+      "finding": "Exact public repository unverified. No alias asserted."
+    },
+    {
+      "repository": "CausalScope",
+      "url": "https://github.com/kai9987kai/CausalScope",
+      "commit": null,
+      "implementation": null,
+      "audit_method": "Owner GitHub exact-name REST request (HTTP 404) and local central repository catalog search",
+      "finding": "Exact public repository unverified. No alias asserted."
+    }
+  ],
+  "hugging_face": {
+    "method": "Unauthenticated public API queries. No weight downloads or pushes. Three exact dataset checks returned HTTP 401, which does not distinguish a restricted archive from an unavailable ID. The public GitHub reports supply independent accessible citations.",
+    "archive_checks": {
+      "NEXUS-CROSSRESEARCH": "HTTP 401",
+      "SONAPSE-EVIDENCE": "HTTP 401",
+      "SUPERMIX-EVIDENCE": "HTTP 401"
+    },
+    "public_model_examples": {
+      "Kai9987kai/Sonapse-LAB": "ad974f34330bd5f3c4355d198197faee750097d9",
+      "Kai9987kai/sonapse-evo": "d3b48a06603df58a77018abde6a14433b3a21a67",
+      "Kai9987kai/SONAPSE-ORIGIN": "1e6c86d005d35abd841de9b64c7bbe4f354cba55",
+      "Kai9987kai/SONAPSE-MORPHOGENESIS": "361a6fd88918ce78518df737df7c74fc26761ea7",
+      "Kai9987kai/supermix-v33-frontier": "4e5bd6c4cc915187616e1bcc0826e86e990f3cf0"
+    },
+    "selection": "Metadata verified. No checkpoint inspected had a validated input contract and target matching this paired neuronal endpoint."
+  }
+}

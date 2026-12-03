@@ -1,0 +1,44 @@
+{
+  "dataset_id": "scala-m1-room-temperature-v1",
+  "title": "Same-cell expression, morphology and electrophysiology in mouse primary motor cortex",
+  "creators": "Federico Scala, Dmitry Kobak, Matteo Bernabucci and colleagues, BICCN Tolias / Berens / Sandberg laboratories",
+  "publication": "https://doi.org/10.1038/s41586-020-2907-3",
+  "cohort_listing": "https://biccn.org/science/cell-census-primary-motor-cortex",
+  "project": "https://github.com/berenslab/mini-atlas",
+  "commit": "3bf98a524b8e48aa8647e1b9ae8f2351d9c712c9",
+  "download_base": "https://raw.githubusercontent.com/berenslab/mini-atlas/3bf98a524b8e48aa8647e1b9ae8f2351d9c712c9/data/",
+  "data_license": "CC BY 4.0 under the BICCN external data-use policy for member open-access datasets",
+  "license_url": "https://creativecommons.org/licenses/by/4.0/",
+  "data_policy": "https://biccn.org/terms-of-use",
+  "tissue": "primary motor cortex, ex vivo slice",
+  "organism": "Mus musculus",
+  "acquisition": "room-temperature main Patch-seq cohort; physiological-temperature replication cohort excluded",
+  "inputs": [
+    {"name":"m1_patchseq_meta_data.csv","format":"UTF-8 TSV","bytes":400798,"sha256":"5c47ec8c5437bba95d4b75dd66896e33aa67dce294621982a466ad23abcf63d4","id_field":"Cell"},
+    {"name":"m1_patchseq_morph_features.csv","format":"UTF-8 CSV","bytes":414858,"sha256":"9dfe875dd486428991005e956cfb7e4dc2b0b524af9cd5f61a79ec3af4f26686","id_field":"cell id"},
+    {"name":"m1_patchseq_ephys_features.csv","format":"UTF-8 CSV","bytes":604152,"sha256":"32825f3837d7ce1144aa1521b23122a5df0da961a92021e12766e9cbec4998e6","id_field":"cell id"},
+    {"name":"m1_patchseq_exon_counts.csv.gz","format":"gzip UTF-8 CSV, rows are gene symbols, columns are cells","bytes":16676608,"sha256":"e2cf3e6dc6c929c686dd27e970b5ed5227eb710482f11ae13735a59dac3c6e6c","id_field":"column names"}
+  ],
+  "field_map": {
+    "expression": ["Gad1","Gad2","Slc17a7","Pvalb","Sst","Vip","Reln","Lamp5","Slc6a1","Htr3a"],
+    "morphology": {
+      "dendrite_length_um":["dendrite total length","µm"], "dendrite_height_um":["dendrite height","µm"],
+      "dendrite_width_um":["dendrite width","µm"], "dendrite_branch_points":["dendrite branch points","count"],
+      "soma_radius_um":["soma radius","µm"], "dendrite_stems":["stems","count"]
+    },
+    "electrophysiology": {
+      "input_resistance_mohm":["Input resistance (MOhm)","MΩ"], "rheobase_pa":["Rheobase (pA)","pA"],
+      "resting_potential_mv":["Resting membrane potential (mV)","mV"], "tau_ms":["Membrane time constant (ms)","ms"],
+      "ap_threshold_mv":["AP threshold (mV)","mV"], "ap_width_ms":["AP width (ms)","ms"],
+      "max_ap_count":["Max number of APs","count"]
+    }
+  },
+  "protocol": {
+    "pairing":"Exact same-cell identifier across metadata, transcript columns, reconstruction features and patch-clamp features. Mouse is the donor ID. RNA type and family are author-assigned annotations.",
+    "eligibility":"Blank author Exclusion reasons; identified donor; exclude 20171207_sample_1 according to the authors' README erratum; native three-table intersection; finite input resistance and at least one observed morphology feature; positive expression library total.",
+    "expression":"For all genes, sum exonic counts per cell. Return log(1 + 1,000,000 × marker count / library total), rounded to 8 decimals. A sequenced zero is observed. CPM denominator includes every gene, not only markers.",
+    "sampling":"Before evaluation, rank eligible cells by SHA-256 of the UTF-8 cell ID, retain the first 512 and store them sorted by cell ID. No outcome magnitude, RNA type or split label is used.",
+    "missing":"Unknown feature value is represented by JSON null. No biological measurements are imputed in preprocessing.",
+    "representation":"Feature summaries are extracted from biological measurements by the original study. Morphometry uses source cell-local reconstruction geometry. Scalars have no spatial sampling grid or uniform time step. The source gives no per-feature measurement-error distributions."
+  }
+}

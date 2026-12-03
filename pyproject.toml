@@ -1,0 +1,37 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "sonapse-biomorph"
+version = "0.1.0"
+description = "CPU-first comparison of cross-modal predictions on paired Patch-seq neurons"
+readme = "README.md"
+requires-python = ">=3.10"
+dependencies = ["numpy>=1.24,<3", "psutil>=5.9,<9", "threadpoolctl>=3,<4"]
+license = "MIT"
+
+[project.optional-dependencies]
+test = ["pytest>=7"]
+raw = ["h5py>=3.8"]
+
+[tool.setuptools.package-data]
+biomorph = ["capabilities.json", "evidence/*.json"]
+
+[tool.setuptools.data-files]
+"share/sonapse-biomorph" = ["README.md", "LICENSE"]
+"share/sonapse-biomorph/configs" = ["configs/*.json"]
+"share/sonapse-biomorph/reports" = ["reports/*.json", "reports/*.md", "reports/*.csv"]
+"share/sonapse-biomorph/datasets" = ["datasets/*.json", "datasets/*.md", "datasets/*.py"]
+"share/sonapse-biomorph/datasets/manifests" = ["datasets/manifests/*.json"]
+"share/sonapse-biomorph/docs" = ["docs/*.md", "docs/*.pptx"]
+"share/sonapse-biomorph/docs/architecture" = ["docs/architecture/*.md", "docs/architecture/*.json"]
+"share/sonapse-biomorph/biomorph/evidence" = ["biomorph/evidence/*.json"]
+"share/sonapse-biomorph/biomorph" = ["biomorph/capabilities.json"]
+"share/sonapse-biomorph/applications/research_studio" = ["applications/research_studio/*.js", "applications/research_studio/*.html", "applications/research_studio/*.css"]
+
+[tool.setuptools.packages.find]
+include = ["biomorph*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

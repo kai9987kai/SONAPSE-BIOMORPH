@@ -1,0 +1,1676 @@
+{
+  "dataset_sha256": "cad265d13d0202f5fe1b435e54fd6d555c3e9e9bb75762fc23a402f41656bfb6",
+  "protocol_sha256": "afcf89af38530a020077d9e527f68b40df20819961ce5775e594dadce8d57886",
+  "dataset_id": "scala-m1-room-temperature-v1",
+  "protocol_version": "C1",
+  "target": "input_resistance_mohm",
+  "n_cells": 512,
+  "n_donors": 211,
+  "runs": [
+    {
+      "seed": 19,
+      "split": {
+        "test": {
+          "cells": 108,
+          "donors": [
+            "mouse_ALHXK",
+            "mouse_BXLFB",
+            "mouse_CAASK",
+            "mouse_DHDXY",
+            "mouse_DMTAH",
+            "mouse_EIXCQ",
+            "mouse_HGZZB",
+            "mouse_HZREI",
+            "mouse_IQNOA",
+            "mouse_JEJAV",
+            "mouse_LNBSR",
+            "mouse_MOUPV",
+            "mouse_NASMM",
+            "mouse_NCFRS",
+            "mouse_NPNLS",
+            "mouse_NZDYM",
+            "mouse_OOSLW",
+            "mouse_OOZJM",
+            "mouse_QBAPL",
+            "mouse_QDLIS",
+            "mouse_QFXET",
+            "mouse_QLNUF",
+            "mouse_QWMWY",
+            "mouse_QYXAF",
+            "mouse_RBROS",
+            "mouse_ROUXZ",
+            "mouse_SGCMM",
+            "mouse_SGQTD",
+            "mouse_UVVCP",
+            "mouse_WDWKX",
+            "mouse_XITQQ",
+            "mouse_XKIBL",
+            "mouse_XMZGY",
+            "mouse_XTKQH",
+            "mouse_YAUVU",
+            "mouse_YGMUJ",
+            "mouse_YJVZC",
+            "mouse_ZBEEF",
+            "mouse_ZGNZE",
+            "mouse_ZKETK",
+            "mouse_ZLYQM",
+            "mouse_ZNDVW"
+          ]
+        },
+        "calibration": {
+          "cells": 80,
+          "donors": [
+            "mouse_ANUPT",
+            "mouse_APLSV",
+            "mouse_AVLEY",
+            "mouse_AYGIX",
+            "mouse_CIEXQ",
+            "mouse_CPDRQ",
+            "mouse_CTOOX",
+            "mouse_DMKCA",
+            "mouse_EBFUB",
+            "mouse_EODLM",
+            "mouse_EUNBK",
+            "mouse_GHNSF",
+            "mouse_GXWEL",
+            "mouse_IGDZU",
+            "mouse_IGIHL",
+            "mouse_JFOVK",
+            "mouse_JLXOV",
+            "mouse_MHJIR",
+            "mouse_MTOCW",
+            "mouse_NGMHT",
+            "mouse_OGLHO",
+            "mouse_OOATG",
+            "mouse_OXKPQ",
+            "mouse_PSDCQ",
+            "mouse_QPOWO",
+            "mouse_QQBBV",
+            "mouse_RZTHI",
+            "mouse_UKEDC",
+            "mouse_VBJMY",
+            "mouse_XSGCO",
+            "mouse_XTXOH",
+            "mouse_YUYDJ"
+          ]
+        },
+        "validation": {
+          "cells": 61,
+          "donors": [
+            "mouse_AEJGZ",
+            "mouse_AWOAY",
+            "mouse_AZZAO",
+            "mouse_BICAU",
+            "mouse_BSSDD",
+            "mouse_CIQQT",
+            "mouse_CWKKR",
+            "mouse_DFHTC",
+            "mouse_DFYAE",
+            "mouse_DOFVQ",
+            "mouse_EAHUL",
+            "mouse_EEWII",
+            "mouse_ELCAA",
+            "mouse_ELRNU",
+            "mouse_FMODM",
+            "mouse_GSFFC",
+            "mouse_HKIEN",
+            "mouse_IEFTZ",
+            "mouse_ILZNB",
+            "mouse_KDMGS",
+            "mouse_LIGNT",
+            "mouse_PWFQE",
+            "mouse_QAOWB",
+            "mouse_RMKXD",
+            "mouse_SHPMA",
+            "mouse_SQUNI",
+            "mouse_STYRO",
+            "mouse_TQLOA",
+            "mouse_TXVXA",
+            "mouse_WNKOM",
+            "mouse_XOWJS",
+            "mouse_YHUPM"
+          ]
+        },
+        "train": {
+          "cells": 263,
+          "donors": [
+            "mouse_BAPWW",
+            "mouse_BULZF",
+            "mouse_BVPYH",
+            "mouse_BXMFE",
+            "mouse_CNQDR",
+            "mouse_CQEQX",
+            "mouse_CUEES",
+            "mouse_DVQIA",
+            "mouse_ECLYT",
+            "mouse_EFCUW",
+            "mouse_EOYBJ",
+            "mouse_EUEJJ",
+            "mouse_EVWCL",
+            "mouse_EWGMO",
+            "mouse_EXEHJ",
+            "mouse_FRXJE",
+            "mouse_GACMY",
+            "mouse_GSHJT",
+            "mouse_GTOKH",
+            "mouse_GYQGV",
+            "mouse_HAKYY",
+            "mouse_HBTAE",
+            "mouse_HIEAS",
+            "mouse_HJKLM",
+            "mouse_HNXRO",
+            "mouse_HXCVU",
+            "mouse_IAHGR",
+            "mouse_IMROD",
+            "mouse_IZUBT",
+            "mouse_JDVRZ",
+            "mouse_JHFFH",
+            "mouse_JSQXS",
+            "mouse_JYRHH",
+            "mouse_KFMKE",
+            "mouse_KKXUD",
+            "mouse_KVPGJ",
+            "mouse_KXWIW",
+            "mouse_LLDPD",
+            "mouse_LQFGN",
+            "mouse_LVGJZ",
+            "mouse_LYQJP",
+            "mouse_LZMHR",
+            "mouse_MDDFS",
+            "mouse_MICGF",
+            "mouse_MKKPK",
+            "mouse_MLEFZ",
+            "mouse_MSVHB",
+            "mouse_NHIVK",
+            "mouse_NRBVC",
+            "mouse_NUHHS",
+            "mouse_NYQSO",
+            "mouse_OLIJZ",
+            "mouse_OQKUZ",
+            "mouse_OYWEJ",
+            "mouse_PEXPN",
+            "mouse_PHFLX",
+            "mouse_PIDAD",
+            "mouse_PKVPH",
+            "mouse_PXPWB",
+            "mouse_PYVMS",
+            "mouse_PZPYT",
+            "mouse_QEDJX",
+            "mouse_QJQTX",
+            "mouse_QNZMI",
+            "mouse_QZIVS",
+            "mouse_RZFCS",
+            "mouse_SOYWW",
+            "mouse_SQHCC",
+            "mouse_SUERJ",
+            "mouse_SZOPU",
+            "mouse_UALZV",
+            "mouse_UAOAE",
+            "mouse_UDUWP",
+            "mouse_UFLLT",
+            "mouse_UFZLM",
+            "mouse_UGZSW",
+            "mouse_UHZDZ",
+            "mouse_UTMPM",
+            "mouse_VCACE",
+            "mouse_VNZWN",
+            "mouse_VSYZV",
+            "mouse_VTQGY",
+            "mouse_VUFAE",
+            "mouse_WADVB",
+            "mouse_WANEU",
+            "mouse_WEAAS",
+            "mouse_WOZNK",
+            "mouse_WVNFF",
+            "mouse_WYKLJ",
+            "mouse_WZCRY",
+            "mouse_XAVAR",
+            "mouse_XBMZN",
+            "mouse_XECLH",
+            "mouse_XFBTK",
+            "mouse_XFSYB",
+            "mouse_XFWCQ",
+            "mouse_YAVWS",
+            "mouse_YMIOM",
+            "mouse_YVQMA",
+            "mouse_ZDAHQ",
+            "mouse_ZNFEK",
+            "mouse_ZWNGI",
+            "mouse_ZWZEZ",
+            "mouse_ZYOYV",
+            "mouse_ZZVQT"
+          ]
+        }
+      },
+      "metrics": {
+        "none": {
+          "equal": {
+            "n": 108,
+            "mae": 77.51433623968222,
+            "rmse": 112.88450335147799,
+            "coverage": 0.9074074074074074,
+            "mean_width": 304.5069291886134
+          },
+          "weighted": {
+            "n": 108,
+            "mae": 77.51433623968222,
+            "rmse": 112.88450335147799,
+            "coverage": 0.9074074074074074,
+            "mean_width": 304.5069291886134
+          },
+          "joint": {
+            "n": 108,
+            "mae": 77.51433623968222,
+            "rmse": 112.88450335147799,
+            "coverage": 0.9074074074074074,
+            "mean_width": 304.5069291886134
+          },
+          "mlp": {
+            "n": 108,
+            "mae": 77.51433623968222,
+            "rmse": 112.88450335147799,
+            "coverage": 0.9074074074074074,
+            "mean_width": 304.5069291886134
+          },
+          "prior": {
+            "n": 108,
+            "mae": 77.51433623968222,
+            "rmse": 112.88450335147799,
+            "coverage": 0.9074074074074074,
+            "mean_width": 304.5069291886134
+          }
+        },
+        "expression": {
+          "equal": {
+            "n": 108,
+            "mae": 56.5427884493673,
+            "rmse": 82.5767946723365,
+            "coverage": 0.8796296296296297,
+            "mean_width": 190.6599093481973
+          },
+          "weighted": {
+            "n": 108,
+            "mae": 56.5427884493673,
+            "rmse": 82.5767946723365,
+            "coverage": 0.8796296296296297,
+            "mean_width": 190.6599093481973
+          },
+          "joint": {
+            "n": 108,
+            "mae": 56.5427884493673,
+            "rmse": 82.5767946723365,
+            "coverage": 0.8796296296296297,
+            "mean_width": 190.6599093481973
+          },
+          "mlp": {
+            "n": 108,
+            "mae": 54.70986731256007,
+            "rmse": 80.65854887697834,
+            "coverage": 0.8981481481481481,
+            "mean_width": 228.37444847532907
+          },
+          "prior": {
+            "n": 108,
+            "mae": 77.51433623968222,
+            "rmse": 112.88450335147799,
+            "coverage": 0.9074074074074074,
+            "mean_width": 304.5069291886134
+          }
+        },
+        "morphology": {
+          "equal": {
+            "n": 108,
+            "mae": 75.75693365164838,
+            "rmse": 106.8379034928146,
+            "coverage": 0.8703703703703703,
+            "mean_width": 289.2978649295162
+          },
+          "weighted": {
+            "n": 108,
+            "mae": 75.75693365164838,
+            "rmse": 106.8379034928146,
+            "coverage": 0.8703703703703703,
+            "mean_width": 289.2978649295162
+          },
+          "joint": {
+            "n": 108,
+            "mae": 75.75693365164838,
+            "rmse": 106.8379034928146,
+            "coverage": 0.8703703703703703,
+            "mean_width": 289.2978649295162
+          },
+          "mlp": {
+            "n": 108,
+            "mae": 70.04592749107148,
+            "rmse": 94.69730003426669,
+            "coverage": 0.9351851851851852,
+            "mean_width": 301.28363443171475
+          },
+          "prior": {
+            "n": 108,
+            "mae": 77.51433623968222,
+            "rmse": 112.88450335147799,
+            "coverage": 0.9074074074074074,
+            "mean_width": 304.5069291886134
+          }
+        },
+        "expression+morphology": {
+          "equal": {
+            "n": 108,
+            "mae": 59.06473865759559,
+            "rmse": 88.05879441525357,
+            "coverage": 0.9259259259259259,
+            "mean_width": 231.27846106502824
+          },
+          "weighted": {
+            "n": 108,
+            "mae": 58.23901560842242,
+            "rmse": 87.00221063843908,
+            "coverage": 0.9259259259259259,
+            "mean_width": 225.23516155206704
+          },
+          "joint": {
+            "n": 108,
+            "mae": 54.92357119003358,
+            "rmse": 80.09815069867152,
+            "coverage": 0.8981481481481481,
+            "mean_width": 196.8145520005874
+          },
+          "mlp": {
+            "n": 108,
+            "mae": 61.21974095550623,
+            "rmse": 82.9860295995748,
+            "coverage": 0.8425925925925926,
+            "mean_width": 196.27578446157878
+          },
+          "prior": {
+            "n": 108,
+            "mae": 77.51433623968222,
+            "rmse": 112.88450335147799,
+            "coverage": 0.9074074074074074,
+            "mean_width": 304.5069291886134
+          }
+        },
+        "noisy_expression": {
+          "equal": {
+            "n": 108,
+            "mae": 74.34050929988719,
+            "rmse": 104.18891475933636,
+            "coverage": 0.9351851851851852,
+            "mean_width": 330.04681348615907
+          },
+          "weighted": {
+            "n": 108,
+            "mae": 76.33077671482414,
+            "rmse": 106.23051431579249,
+            "coverage": 0.9351851851851852,
+            "mean_width": 345.0145700359391
+          },
+          "joint": {
+            "n": 108,
+            "mae": 106.17313559715511,
+            "rmse": 138.23035322970065,
+            "coverage": 0.9166666666666666,
+            "mean_width": 468.3384188658117
+          },
+          "mlp": {
+            "n": 108,
+            "mae": 108.26654313013758,
+            "rmse": 139.54792987803378,
+            "coverage": 0.9444444444444444,
+            "mean_width": 502.3501946740905
+          },
+          "prior": {
+            "n": 108,
+            "mae": 77.51433623968222,
+            "rmse": 112.88450335147799,
+            "coverage": 0.9074074074074074,
+            "mean_width": 304.5069291886134
+          }
+        }
+      },
+      "paired_effects": {
+        "none": {
+          "weighted_minus_equal": {
+            "estimate": 0.0,
+            "ci95": [
+              0.0,
+              0.0
+            ],
+            "donors": 42
+          },
+          "joint_minus_equal": {
+            "estimate": 0.0,
+            "ci95": [
+              0.0,
+              0.0
+            ],
+            "donors": 42
+          },
+          "equal_minus_prior": {
+            "estimate": 0.0,
+            "ci95": [
+              0.0,
+              0.0
+            ],
+            "donors": 42
+          }
+        },
+        "expression": {
+          "weighted_minus_equal": {
+            "estimate": 0.0,
+            "ci95": [
+              0.0,
+              0.0
+            ],
+            "donors": 42
+          },
+          "joint_minus_equal": {
+            "estimate": 0.0,
+            "ci95": [
+              0.0,
+              0.0
+            ],
+            "donors": 42
+          },
+          "equal_minus_prior": {
+            "estimate": -20.97154779031492,
+            "ci95": [
+              -35.78882701635789,
+              -8.369503818338776
+            ],
+            "donors": 42
+          }
+        },
+        "morphology": {
+          "weighted_minus_equal": {
+            "estimate": 0.0,
+            "ci95": [
+              0.0,
+              0.0
+            ],
+            "donors": 42
+          },
+          "joint_minus_equal": {
+            "estimate": 0.0,
+            "ci95": [
+              0.0,
+              0.0
+            ],
+            "donors": 42
+          },
+          "equal_minus_prior": {
+            "estimate": -1.7574025880338269,
+            "ci95": [
+              -10.042628603687415,
+              5.95019480074158
+            ],
+            "donors": 42
+          }
+        },
+        "expression+morphology": {
+          "weighted_minus_equal": {
+            "estimate": -0.8257230491731749,
+            "ci95": [
+              -1.549314163561082,
+              -0.16194095469219502
+            ],
+            "donors": 42
+          },
+          "joint_minus_equal": {
+            "estimate": -4.1411674675620205,
+            "ci95": [
+              -9.83545136239948,
+              1.5181095795733155
+            ],
+            "donors": 42
+          },
+          "equal_minus_prior": {
+            "estimate": -18.44959758208662,
+            "ci95": [
+              -27.12287783787501,
+              -11.078811576774706
+            ],
+            "donors": 42
+          }
+        },
+        "noisy_expression": {
+          "weighted_minus_equal": {
+            "estimate": 1.9902674149369248,
+            "ci95": [
+              0.9896415918225682,
+              2.99182293476109
+            ],
+            "donors": 42
+          },
+          "joint_minus_equal": {
+            "estimate": 31.832626297267936,
+            "ci95": [
+              23.649488473079735,
+              39.58318686746419
+            ],
+            "donors": 42
+          },
+          "equal_minus_prior": {
+            "estimate": -3.1738269397950245,
+            "ci95": [
+              -15.770956540847344,
+              9.326997860852197
+            ],
+            "donors": 42
+          }
+        }
+      }
+    },
+    {
+      "seed": 43,
+      "split": {
+        "test": {
+          "cells": 109,
+          "donors": [
+            "mouse_AWOAY",
+            "mouse_AZZAO",
+            "mouse_BXMFE",
+            "mouse_CWKKR",
+            "mouse_DVQIA",
+            "mouse_EBFUB",
+            "mouse_ECLYT",
+            "mouse_EFCUW",
+            "mouse_ELCAA",
+            "mouse_ELRNU",
+            "mouse_EWGMO",
+            "mouse_GTOKH",
+            "mouse_HAKYY",
+            "mouse_HIEAS",
+            "mouse_HJKLM",
+            "mouse_IAHGR",
+            "mouse_IEFTZ",
+            "mouse_IGDZU",
+            "mouse_IZUBT",
+            "mouse_LNBSR",
+            "mouse_MICGF",
+            "mouse_MOUPV",
+            "mouse_MSVHB",
+            "mouse_NGMHT",
+            "mouse_NPNLS",
+            "mouse_NRBVC",
+            "mouse_OQKUZ",
+            "mouse_QLNUF",
+            "mouse_QQBBV",
+            "mouse_RBROS",
+            "mouse_SQHCC",
+            "mouse_UDUWP",
+            "mouse_VBJMY",
+            "mouse_VNZWN",
+            "mouse_WVNFF",
+            "mouse_WYKLJ",
+            "mouse_XAVAR",
+            "mouse_XECLH",
+            "mouse_XFWCQ",
+            "mouse_XITQQ",
+            "mouse_XKIBL",
+            "mouse_YAVWS"
+          ]
+        },
+        "calibration": {
+          "cells": 76,
+          "donors": [
+            "mouse_ANUPT",
+            "mouse_APLSV",
+            "mouse_CNQDR",
+            "mouse_DFYAE",
+            "mouse_EEWII",
+            "mouse_EVWCL",
+            "mouse_ILZNB",
+            "mouse_IQNOA",
+            "mouse_JFOVK",
+            "mouse_JLXOV",
+            "mouse_KDMGS",
+            "mouse_NASMM",
+            "mouse_NCFRS",
+            "mouse_NHIVK",
+            "mouse_OGLHO",
+            "mouse_OOSLW",
+            "mouse_QPOWO",
+            "mouse_RZTHI",
+            "mouse_SOYWW",
+            "mouse_STYRO",
+            "mouse_TQLOA",
+            "mouse_TXVXA",
+            "mouse_UALZV",
+            "mouse_UVVCP",
+            "mouse_WANEU",
+            "mouse_WNKOM",
+            "mouse_XFSYB",
+            "mouse_XOWJS",
+            "mouse_YAUVU",
+            "mouse_YHUPM",
+            "mouse_ZWNGI",
+            "mouse_ZZVQT"
+          ]
+        },
+        "validation": {
+          "cells": 66,
+          "donors": [
+            "mouse_ALHXK",
+            "mouse_AYGIX",
+            "mouse_BSSDD",
+            "mouse_DFHTC",
+            "mouse_DHDXY",
+            "mouse_DOFVQ",
+            "mouse_EODLM",
+            "mouse_JDVRZ",
+            "mouse_KFMKE",
+            "mouse_KXWIW",
+            "mouse_LVGJZ",
+            "mouse_LZMHR",
+            "mouse_MLEFZ",
+            "mouse_OOZJM",
+            "mouse_PWFQE",
+            "mouse_PXPWB",
+            "mouse_QBAPL",
+            "mouse_QEDJX",
+            "mouse_QYXAF",
+            "mouse_QZIVS",
+            "mouse_ROUXZ",
+            "mouse_SQUNI",
+            "mouse_UAOAE",
+            "mouse_UKEDC",
+            "mouse_WDWKX",
+            "mouse_WZCRY",
+            "mouse_XTKQH",
+            "mouse_YMIOM",
+            "mouse_YUYDJ",
+            "mouse_YVQMA",
+            "mouse_ZBEEF",
+            "mouse_ZNDVW"
+          ]
+        },
+        "train": {
+          "cells": 261,
+          "donors": [
+            "mouse_AEJGZ",
+            "mouse_AVLEY",
+            "mouse_BAPWW",
+            "mouse_BICAU",
+            "mouse_BULZF",
+            "mouse_BVPYH",
+            "mouse_BXLFB",
+            "mouse_CAASK",
+            "mouse_CIEXQ",
+            "mouse_CIQQT",
+            "mouse_CPDRQ",
+            "mouse_CQEQX",
+            "mouse_CTOOX",
+            "mouse_CUEES",
+            "mouse_DMKCA",
+            "mouse_DMTAH",
+            "mouse_EAHUL",
+            "mouse_EIXCQ",
+            "mouse_EOYBJ",
+            "mouse_EUEJJ",
+            "mouse_EUNBK",
+            "mouse_EXEHJ",
+            "mouse_FMODM",
+            "mouse_FRXJE",
+            "mouse_GACMY",
+            "mouse_GHNSF",
+            "mouse_GSFFC",
+            "mouse_GSHJT",
+            "mouse_GXWEL",
+            "mouse_GYQGV",
+            "mouse_HBTAE",
+            "mouse_HGZZB",
+            "mouse_HKIEN",
+            "mouse_HNXRO",
+            "mouse_HXCVU",
+            "mouse_HZREI",
+            "mouse_IGIHL",
+            "mouse_IMROD",
+            "mouse_JEJAV",
+            "mouse_JHFFH",
+            "mouse_JSQXS",
+            "mouse_JYRHH",
+            "mouse_KKXUD",
+            "mouse_KVPGJ",
+            "mouse_LIGNT",
+            "mouse_LLDPD",
+            "mouse_LQFGN",
+            "mouse_LYQJP",
+            "mouse_MDDFS",
+            "mouse_MHJIR",
+            "mouse_MKKPK",
+            "mouse_MTOCW",
+            "mouse_NUHHS",
+            "mouse_NYQSO",
+            "mouse_NZDYM",
+            "mouse_OLIJZ",
+            "mouse_OOATG",
+            "mouse_OXKPQ",
+            "mouse_OYWEJ",
+            "mouse_PEXPN",
+            "mouse_PHFLX",
+            "mouse_PIDAD",
+            "mouse_PKVPH",
+            "mouse_PSDCQ",
+            "mouse_PYVMS",
+            "mouse_PZPYT",
+            "mouse_QAOWB",
+            "mouse_QDLIS",
+            "mouse_QFXET",
+            "mouse_QJQTX",
+            "mouse_QNZMI",
+            "mouse_QWMWY",
+            "mouse_RMKXD",
+            "mouse_RZFCS",
+            "mouse_SGCMM",
+            "mouse_SGQTD",
+            "mouse_SHPMA",
+            "mouse_SUERJ",
+            "mouse_SZOPU",
+            "mouse_UFLLT",
+            "mouse_UFZLM",
+            "mouse_UGZSW",
+            "mouse_UHZDZ",
+            "mouse_UTMPM",
+            "mouse_VCACE",
+            "mouse_VSYZV",
+            "mouse_VTQGY",
+            "mouse_VUFAE",
+            "mouse_WADVB",
+            "mouse_WEAAS",
+            "mouse_WOZNK",
+            "mouse_XBMZN",
+            "mouse_XFBTK",
+            "mouse_XMZGY",
+            "mouse_XSGCO",
+            "mouse_XTXOH",
+            "mouse_YGMUJ",
+            "mouse_YJVZC",
+            "mouse_ZDAHQ",
+            "mouse_ZGNZE",
+            "mouse_ZKETK",
+            "mouse_ZLYQM",
+            "mouse_ZNFEK",
+            "mouse_ZWZEZ",
+            "mouse_ZYOYV"
+          ]
+        }
+      },
+      "metrics": {
+        "none": {
+          "equal": {
+            "n": 109,
+            "mae": 103.35738160336712,
+            "rmse": 139.53544489544046,
+            "coverage": 0.8990825688073395,
+            "mean_width": 336.206449983535
+          },
+          "weighted": {
+            "n": 109,
+            "mae": 103.35738160336712,
+            "rmse": 139.53544489544046,
+            "coverage": 0.8990825688073395,
+            "mean_width": 336.206449983535
+          },
+          "joint": {
+            "n": 109,
+            "mae": 103.35738160336712,
+            "rmse": 139.53544489544046,
+            "coverage": 0.8990825688073395,
+            "mean_width": 336.206449983535
+          },
+          "mlp": {
+            "n": 109,
+            "mae": 103.35738160336712,
+            "rmse": 139.53544489544046,
+            "coverage": 0.8990825688073395,
+            "mean_width": 336.206449983535
+          },
+          "prior": {
+            "n": 109,
+            "mae": 103.35738160336712,
+            "rmse": 139.53544489544046,
+            "coverage": 0.8990825688073395,
+            "mean_width": 336.206449983535
+          }
+        },
+        "expression": {
+          "equal": {
+            "n": 109,
+            "mae": 66.7134346587589,
+            "rmse": 100.87262996099136,
+            "coverage": 0.7981651376146789,
+            "mean_width": 213.31668741955946
+          },
+          "weighted": {
+            "n": 109,
+            "mae": 66.7134346587589,
+            "rmse": 100.87262996099136,
+            "coverage": 0.7981651376146789,
+            "mean_width": 213.31668741955946
+          },
+          "joint": {
+            "n": 109,
+            "mae": 66.7134346587589,
+            "rmse": 100.87262996099136,
+            "coverage": 0.7981651376146789,
+            "mean_width": 213.31668741955946
+          },
+          "mlp": {
+            "n": 109,
+            "mae": 65.54348977942163,
+            "rmse": 100.7035832824474,
+            "coverage": 0.8623853211009175,
+            "mean_width": 244.94538882226965
+          },
+          "prior": {
+            "n": 109,
+            "mae": 103.35738160336712,
+            "rmse": 139.53544489544046,
+            "coverage": 0.8990825688073395,
+            "mean_width": 336.206449983535
+          }
+        },
+        "morphology": {
+          "equal": {
+            "n": 109,
+            "mae": 90.6477923712636,
+            "rmse": 125.93552425646565,
+            "coverage": 0.8715596330275229,
+            "mean_width": 307.48281945194583
+          },
+          "weighted": {
+            "n": 109,
+            "mae": 90.6477923712636,
+            "rmse": 125.93552425646565,
+            "coverage": 0.8715596330275229,
+            "mean_width": 307.48281945194583
+          },
+          "joint": {
+            "n": 109,
+            "mae": 90.6477923712636,
+            "rmse": 125.93552425646565,
+            "coverage": 0.8715596330275229,
+            "mean_width": 307.48281945194583
+          },
+          "mlp": {
+            "n": 109,
+            "mae": 88.86820603340537,
+            "rmse": 120.4704141934844,
+            "coverage": 0.8899082568807339,
+            "mean_width": 339.2963591005099
+          },
+          "prior": {
+            "n": 109,
+            "mae": 103.35738160336712,
+            "rmse": 139.53544489544046,
+            "coverage": 0.8990825688073395,
+            "mean_width": 336.206449983535
+          }
+        },
+        "expression+morphology": {
+          "equal": {
+            "n": 109,
+            "mae": 74.78505374296986,
+            "rmse": 108.33643603636824,
+            "coverage": 0.8623853211009175,
+            "mean_width": 248.38075097038325
+          },
+          "weighted": {
+            "n": 109,
+            "mae": 70.91460134774728,
+            "rmse": 104.59663014820156,
+            "coverage": 0.8256880733944955,
+            "mean_width": 233.54913070680428
+          },
+          "joint": {
+            "n": 109,
+            "mae": 64.87964453227515,
+            "rmse": 97.681748365928,
+            "coverage": 0.8532110091743119,
+            "mean_width": 235.22448006070576
+          },
+          "mlp": {
+            "n": 109,
+            "mae": 74.68652258456268,
+            "rmse": 114.57530446453109,
+            "coverage": 0.8807339449541285,
+            "mean_width": 296.3520466201778
+          },
+          "prior": {
+            "n": 109,
+            "mae": 103.35738160336712,
+            "rmse": 139.53544489544046,
+            "coverage": 0.8990825688073395,
+            "mean_width": 336.206449983535
+          }
+        },
+        "noisy_expression": {
+          "equal": {
+            "n": 109,
+            "mae": 79.22321540559119,
+            "rmse": 113.2244074407725,
+            "coverage": 0.9174311926605505,
+            "mean_width": 318.8245960501986
+          },
+          "weighted": {
+            "n": 109,
+            "mae": 84.43912739278925,
+            "rmse": 116.88919845411931,
+            "coverage": 0.908256880733945,
+            "mean_width": 335.41740699781303
+          },
+          "joint": {
+            "n": 109,
+            "mae": 100.53307216898509,
+            "rmse": 131.06280052004942,
+            "coverage": 0.9357798165137615,
+            "mean_width": 449.00194231976417
+          },
+          "mlp": {
+            "n": 109,
+            "mae": 122.5058656602462,
+            "rmse": 158.76011225282426,
+            "coverage": 0.9174311926605505,
+            "mean_width": 470.0125726026482
+          },
+          "prior": {
+            "n": 109,
+            "mae": 103.35738160336712,
+            "rmse": 139.53544489544046,
+            "coverage": 0.8990825688073395,
+            "mean_width": 336.206449983535
+          }
+        }
+      },
+      "paired_effects": {
+        "none": {
+          "weighted_minus_equal": {
+            "estimate": 0.0,
+            "ci95": [
+              0.0,
+              0.0
+            ],
+            "donors": 42
+          },
+          "joint_minus_equal": {
+            "estimate": 0.0,
+            "ci95": [
+              0.0,
+              0.0
+            ],
+            "donors": 42
+          },
+          "equal_minus_prior": {
+            "estimate": 0.0,
+            "ci95": [
+              0.0,
+              0.0
+            ],
+            "donors": 42
+          }
+        },
+        "expression": {
+          "weighted_minus_equal": {
+            "estimate": 0.0,
+            "ci95": [
+              0.0,
+              0.0
+            ],
+            "donors": 42
+          },
+          "joint_minus_equal": {
+            "estimate": 0.0,
+            "ci95": [
+              0.0,
+              0.0
+            ],
+            "donors": 42
+          },
+          "equal_minus_prior": {
+            "estimate": -36.64394694460824,
+            "ci95": [
+              -48.15989175536794,
+              -24.827906922815323
+            ],
+            "donors": 42
+          }
+        },
+        "morphology": {
+          "weighted_minus_equal": {
+            "estimate": 0.0,
+            "ci95": [
+              0.0,
+              0.0
+            ],
+            "donors": 42
+          },
+          "joint_minus_equal": {
+            "estimate": 0.0,
+            "ci95": [
+              0.0,
+              0.0
+            ],
+            "donors": 42
+          },
+          "equal_minus_prior": {
+            "estimate": -12.70958923210352,
+            "ci95": [
+              -23.821144594784435,
+              -2.0769656668151883
+            ],
+            "donors": 42
+          }
+        },
+        "expression+morphology": {
+          "weighted_minus_equal": {
+            "estimate": -3.870452395222585,
+            "ci95": [
+              -6.602831717040098,
+              -1.1832753707518722
+            ],
+            "donors": 42
+          },
+          "joint_minus_equal": {
+            "estimate": -9.9054092106947,
+            "ci95": [
+              -15.103944868749961,
+              -4.87439578445212
+            ],
+            "donors": 42
+          },
+          "equal_minus_prior": {
+            "estimate": -28.57232786039728,
+            "ci95": [
+              -37.01238411072536,
+              -19.42402940966663
+            ],
+            "donors": 42
+          }
+        },
+        "noisy_expression": {
+          "weighted_minus_equal": {
+            "estimate": 5.215911987198031,
+            "ci95": [
+              1.531735858953018,
+              8.747258448635183
+            ],
+            "donors": 42
+          },
+          "joint_minus_equal": {
+            "estimate": 21.309856763393885,
+            "ci95": [
+              12.877141537172077,
+              29.523935684321675
+            ],
+            "donors": 42
+          },
+          "equal_minus_prior": {
+            "estimate": -24.134166197775926,
+            "ci95": [
+              -34.76163049993699,
+              -12.700806454008305
+            ],
+            "donors": 42
+          }
+        }
+      }
+    },
+    {
+      "seed": 73,
+      "split": {
+        "test": {
+          "cells": 98,
+          "donors": [
+            "mouse_AEJGZ",
+            "mouse_AZZAO",
+            "mouse_CPDRQ",
+            "mouse_CQEQX",
+            "mouse_CWKKR",
+            "mouse_DFHTC",
+            "mouse_DHDXY",
+            "mouse_ELRNU",
+            "mouse_EXEHJ",
+            "mouse_FMODM",
+            "mouse_GSHJT",
+            "mouse_HJKLM",
+            "mouse_HNXRO",
+            "mouse_HXCVU",
+            "mouse_IEFTZ",
+            "mouse_IGDZU",
+            "mouse_IGIHL",
+            "mouse_IQNOA",
+            "mouse_JFOVK",
+            "mouse_JYRHH",
+            "mouse_KKXUD",
+            "mouse_LNBSR",
+            "mouse_LQFGN",
+            "mouse_LVGJZ",
+            "mouse_MDDFS",
+            "mouse_OGLHO",
+            "mouse_OLIJZ",
+            "mouse_PSDCQ",
+            "mouse_PXPWB",
+            "mouse_PYVMS",
+            "mouse_PZPYT",
+            "mouse_QPOWO",
+            "mouse_RMKXD",
+            "mouse_RZFCS",
+            "mouse_TQLOA",
+            "mouse_TXVXA",
+            "mouse_VBJMY",
+            "mouse_VNZWN",
+            "mouse_WADVB",
+            "mouse_WOZNK",
+            "mouse_WZCRY",
+            "mouse_XTXOH"
+          ]
+        },
+        "calibration": {
+          "cells": 87,
+          "donors": [
+            "mouse_ALHXK",
+            "mouse_BICAU",
+            "mouse_DVQIA",
+            "mouse_EBFUB",
+            "mouse_ECLYT",
+            "mouse_EOYBJ",
+            "mouse_GACMY",
+            "mouse_GHNSF",
+            "mouse_GYQGV",
+            "mouse_JDVRZ",
+            "mouse_KVPGJ",
+            "mouse_KXWIW",
+            "mouse_LYQJP",
+            "mouse_MOUPV",
+            "mouse_NGMHT",
+            "mouse_PIDAD",
+            "mouse_PKVPH",
+            "mouse_QEDJX",
+            "mouse_QNZMI",
+            "mouse_SGCMM",
+            "mouse_SGQTD",
+            "mouse_SHPMA",
+            "mouse_SOYWW",
+            "mouse_SQHCC",
+            "mouse_SUERJ",
+            "mouse_WNKOM",
+            "mouse_WVNFF",
+            "mouse_WYKLJ",
+            "mouse_XBMZN",
+            "mouse_XITQQ",
+            "mouse_YUYDJ",
+            "mouse_ZDAHQ"
+          ]
+        },
+        "validation": {
+          "cells": 82,
+          "donors": [
+            "mouse_AVLEY",
+            "mouse_BAPWW",
+            "mouse_CIEXQ",
+            "mouse_CIQQT",
+            "mouse_CTOOX",
+            "mouse_CUEES",
+            "mouse_DFYAE",
+            "mouse_EFCUW",
+            "mouse_EUEJJ",
+            "mouse_EVWCL",
+            "mouse_HGZZB",
+            "mouse_HZREI",
+            "mouse_JLXOV",
+            "mouse_JSQXS",
+            "mouse_KFMKE",
+            "mouse_LIGNT",
+            "mouse_LZMHR",
+            "mouse_MKKPK",
+            "mouse_MSVHB",
+            "mouse_MTOCW",
+            "mouse_QBAPL",
+            "mouse_QFXET",
+            "mouse_QYXAF",
+            "mouse_UDUWP",
+            "mouse_UKEDC",
+            "mouse_VCACE",
+            "mouse_VSYZV",
+            "mouse_XKIBL",
+            "mouse_XMZGY",
+            "mouse_XSGCO",
+            "mouse_ZGNZE",
+            "mouse_ZWNGI"
+          ]
+        },
+        "train": {
+          "cells": 245,
+          "donors": [
+            "mouse_ANUPT",
+            "mouse_APLSV",
+            "mouse_AWOAY",
+            "mouse_AYGIX",
+            "mouse_BSSDD",
+            "mouse_BULZF",
+            "mouse_BVPYH",
+            "mouse_BXLFB",
+            "mouse_BXMFE",
+            "mouse_CAASK",
+            "mouse_CNQDR",
+            "mouse_DMKCA",
+            "mouse_DMTAH",
+            "mouse_DOFVQ",
+            "mouse_EAHUL",
+            "mouse_EEWII",
+            "mouse_EIXCQ",
+            "mouse_ELCAA",
+            "mouse_EODLM",
+            "mouse_EUNBK",
+            "mouse_EWGMO",
+            "mouse_FRXJE",
+            "mouse_GSFFC",
+            "mouse_GTOKH",
+            "mouse_GXWEL",
+            "mouse_HAKYY",
+            "mouse_HBTAE",
+            "mouse_HIEAS",
+            "mouse_HKIEN",
+            "mouse_IAHGR",
+            "mouse_ILZNB",
+            "mouse_IMROD",
+            "mouse_IZUBT",
+            "mouse_JEJAV",
+            "mouse_JHFFH",
+            "mouse_KDMGS",
+            "mouse_LLDPD",
+            "mouse_MHJIR",
+            "mouse_MICGF",
+            "mouse_MLEFZ",
+            "mouse_NASMM",
+            "mouse_NCFRS",
+            "mouse_NHIVK",
+            "mouse_NPNLS",
+            "mouse_NRBVC",
+            "mouse_NUHHS",
+            "mouse_NYQSO",
+            "mouse_NZDYM",
+            "mouse_OOATG",
+            "mouse_OOSLW",
+            "mouse_OOZJM",
+            "mouse_OQKUZ",
+            "mouse_OXKPQ",
+            "mouse_OYWEJ",
+            "mouse_PEXPN",
+            "mouse_PHFLX",
+            "mouse_PWFQE",
+            "mouse_QAOWB",
+            "mouse_QDLIS",
+            "mouse_QJQTX",
+            "mouse_QLNUF",
+            "mouse_QQBBV",
+            "mouse_QWMWY",
+            "mouse_QZIVS",
+            "mouse_RBROS",
+            "mouse_ROUXZ",
+            "mouse_RZTHI",
+            "mouse_SQUNI",
+            "mouse_STYRO",
+            "mouse_SZOPU",
+            "mouse_UALZV",
+            "mouse_UAOAE",
+            "mouse_UFLLT",
+            "mouse_UFZLM",
+            "mouse_UGZSW",
+            "mouse_UHZDZ",
+            "mouse_UTMPM",
+            "mouse_UVVCP",
+            "mouse_VTQGY",
+            "mouse_VUFAE",
+            "mouse_WANEU",
+            "mouse_WDWKX",
+            "mouse_WEAAS",
+            "mouse_XAVAR",
+            "mouse_XECLH",
+            "mouse_XFBTK",
+            "mouse_XFSYB",
+            "mouse_XFWCQ",
+            "mouse_XOWJS",
+            "mouse_XTKQH",
+            "mouse_YAUVU",
+            "mouse_YAVWS",
+            "mouse_YGMUJ",
+            "mouse_YHUPM",
+            "mouse_YJVZC",
+            "mouse_YMIOM",
+            "mouse_YVQMA",
+            "mouse_ZBEEF",
+            "mouse_ZKETK",
+            "mouse_ZLYQM",
+            "mouse_ZNDVW",
+            "mouse_ZNFEK",
+            "mouse_ZWZEZ",
+            "mouse_ZYOYV",
+            "mouse_ZZVQT"
+          ]
+        }
+      },
+      "metrics": {
+        "none": {
+          "equal": {
+            "n": 98,
+            "mae": 74.14780234581832,
+            "rmse": 103.52214449990859,
+            "coverage": 0.8673469387755102,
+            "mean_width": 275.13032502725355
+          },
+          "weighted": {
+            "n": 98,
+            "mae": 74.14780234581832,
+            "rmse": 103.52214449990859,
+            "coverage": 0.8673469387755102,
+            "mean_width": 275.13032502725355
+          },
+          "joint": {
+            "n": 98,
+            "mae": 74.14780234581832,
+            "rmse": 103.52214449990859,
+            "coverage": 0.8673469387755102,
+            "mean_width": 275.13032502725355
+          },
+          "mlp": {
+            "n": 98,
+            "mae": 74.14780234581832,
+            "rmse": 103.52214449990859,
+            "coverage": 0.8673469387755102,
+            "mean_width": 275.13032502725355
+          },
+          "prior": {
+            "n": 98,
+            "mae": 74.14780234581832,
+            "rmse": 103.52214449990859,
+            "coverage": 0.8673469387755102,
+            "mean_width": 275.13032502725355
+          }
+        },
+        "expression": {
+          "equal": {
+            "n": 98,
+            "mae": 59.1686493586919,
+            "rmse": 88.33854336043672,
+            "coverage": 0.8571428571428571,
+            "mean_width": 187.91390047895447
+          },
+          "weighted": {
+            "n": 98,
+            "mae": 59.1686493586919,
+            "rmse": 88.33854336043672,
+            "coverage": 0.8571428571428571,
+            "mean_width": 187.91390047895447
+          },
+          "joint": {
+            "n": 98,
+            "mae": 59.1686493586919,
+            "rmse": 88.33854336043672,
+            "coverage": 0.8571428571428571,
+            "mean_width": 187.91390047895447
+          },
+          "mlp": {
+            "n": 98,
+            "mae": 59.477689834780136,
+            "rmse": 91.8473975381867,
+            "coverage": 0.8877551020408163,
+            "mean_width": 212.6151504041
+          },
+          "prior": {
+            "n": 98,
+            "mae": 74.14780234581832,
+            "rmse": 103.52214449990859,
+            "coverage": 0.8673469387755102,
+            "mean_width": 275.13032502725355
+          }
+        },
+        "morphology": {
+          "equal": {
+            "n": 98,
+            "mae": 74.34178194272586,
+            "rmse": 99.2268824414174,
+            "coverage": 0.8877551020408163,
+            "mean_width": 268.1966169666748
+          },
+          "weighted": {
+            "n": 98,
+            "mae": 74.34178194272586,
+            "rmse": 99.2268824414174,
+            "coverage": 0.8877551020408163,
+            "mean_width": 268.1966169666748
+          },
+          "joint": {
+            "n": 98,
+            "mae": 74.34178194272586,
+            "rmse": 99.2268824414174,
+            "coverage": 0.8877551020408163,
+            "mean_width": 268.1966169666748
+          },
+          "mlp": {
+            "n": 98,
+            "mae": 74.9889222041172,
+            "rmse": 99.62084153243492,
+            "coverage": 0.8979591836734694,
+            "mean_width": 302.36764328614873
+          },
+          "prior": {
+            "n": 98,
+            "mae": 74.14780234581832,
+            "rmse": 103.52214449990859,
+            "coverage": 0.8673469387755102,
+            "mean_width": 275.13032502725355
+          }
+        },
+        "expression+morphology": {
+          "equal": {
+            "n": 98,
+            "mae": 59.54890251529406,
+            "rmse": 85.02743820155351,
+            "coverage": 0.8469387755102041,
+            "mean_width": 198.00305931885032
+          },
+          "weighted": {
+            "n": 98,
+            "mae": 57.537453633422,
+            "rmse": 84.20931831294367,
+            "coverage": 0.8877551020408163,
+            "mean_width": 204.01362845583458
+          },
+          "joint": {
+            "n": 98,
+            "mae": 58.12448085284472,
+            "rmse": 84.30729421138075,
+            "coverage": 0.8775510204081632,
+            "mean_width": 196.01237599074045
+          },
+          "mlp": {
+            "n": 98,
+            "mae": 74.42766887952567,
+            "rmse": 105.75531381841479,
+            "coverage": 0.8469387755102041,
+            "mean_width": 269.18140383766206
+          },
+          "prior": {
+            "n": 98,
+            "mae": 74.14780234581832,
+            "rmse": 103.52214449990859,
+            "coverage": 0.8673469387755102,
+            "mean_width": 275.13032502725355
+          }
+        },
+        "noisy_expression": {
+          "equal": {
+            "n": 98,
+            "mae": 81.2698758987978,
+            "rmse": 115.1427838917393,
+            "coverage": 0.8673469387755102,
+            "mean_width": 310.16155974223904
+          },
+          "weighted": {
+            "n": 98,
+            "mae": 98.44446554448581,
+            "rmse": 135.70176906800293,
+            "coverage": 0.8367346938775511,
+            "mean_width": 337.21560227667186
+          },
+          "joint": {
+            "n": 98,
+            "mae": 119.26875095743789,
+            "rmse": 156.35484386346576,
+            "coverage": 0.8469387755102041,
+            "mean_width": 404.347321041351
+          },
+          "mlp": {
+            "n": 98,
+            "mae": 120.10060407123193,
+            "rmse": 161.01939860300774,
+            "coverage": 0.8979591836734694,
+            "mean_width": 541.7043330692784
+          },
+          "prior": {
+            "n": 98,
+            "mae": 74.14780234581832,
+            "rmse": 103.52214449990859,
+            "coverage": 0.8673469387755102,
+            "mean_width": 275.13032502725355
+          }
+        }
+      },
+      "paired_effects": {
+        "none": {
+          "weighted_minus_equal": {
+            "estimate": 0.0,
+            "ci95": [
+              0.0,
+              0.0
+            ],
+            "donors": 42
+          },
+          "joint_minus_equal": {
+            "estimate": 0.0,
+            "ci95": [
+              0.0,
+              0.0
+            ],
+            "donors": 42
+          },
+          "equal_minus_prior": {
+            "estimate": 0.0,
+            "ci95": [
+              0.0,
+              0.0
+            ],
+            "donors": 42
+          }
+        },
+        "expression": {
+          "weighted_minus_equal": {
+            "estimate": 0.0,
+            "ci95": [
+              0.0,
+              0.0
+            ],
+            "donors": 42
+          },
+          "joint_minus_equal": {
+            "estimate": 0.0,
+            "ci95": [
+              0.0,
+              0.0
+            ],
+            "donors": 42
+          },
+          "equal_minus_prior": {
+            "estimate": -14.979152987126417,
+            "ci95": [
+              -28.61744939946816,
+              -1.1091866782524258
+            ],
+            "donors": 42
+          }
+        },
+        "morphology": {
+          "weighted_minus_equal": {
+            "estimate": 0.0,
+            "ci95": [
+              0.0,
+              0.0
+            ],
+            "donors": 42
+          },
+          "joint_minus_equal": {
+            "estimate": 0.0,
+            "ci95": [
+              0.0,
+              0.0
+            ],
+            "donors": 42
+          },
+          "equal_minus_prior": {
+            "estimate": 0.1939795969075356,
+            "ci95": [
+              -12.400751619669318,
+              12.719332991573522
+            ],
+            "donors": 42
+          }
+        },
+        "expression+morphology": {
+          "weighted_minus_equal": {
+            "estimate": -2.0114488818720675,
+            "ci95": [
+              -5.812442082435574,
+              1.612647263478875
+            ],
+            "donors": 42
+          },
+          "joint_minus_equal": {
+            "estimate": -1.4244216624493515,
+            "ci95": [
+              -8.298708828311812,
+              4.728228905498144
+            ],
+            "donors": 42
+          },
+          "equal_minus_prior": {
+            "estimate": -14.598899830524253,
+            "ci95": [
+              -26.793341902498018,
+              -3.3366711451046176
+            ],
+            "donors": 42
+          }
+        },
+        "noisy_expression": {
+          "weighted_minus_equal": {
+            "estimate": 17.174589645688037,
+            "ci95": [
+              11.270836397772445,
+              22.213391622616395
+            ],
+            "donors": 42
+          },
+          "joint_minus_equal": {
+            "estimate": 37.99887505864009,
+            "ci95": [
+              28.359906841029154,
+              47.5376351184164
+            ],
+            "donors": 42
+          },
+          "equal_minus_prior": {
+            "estimate": 7.122073552979484,
+            "ci95": [
+              -3.937454993538307,
+              18.318502307609645
+            ],
+            "donors": 42
+          }
+        }
+      }
+    }
+  ]
+}

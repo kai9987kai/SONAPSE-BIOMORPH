@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f6f7f4">
+  <title>Neural digital twin · SONAPSE-BIOMORPH</title>
+  <link rel="stylesheet" href="style.css">
+  <script defer src="data.js"></script>
+  <script defer src="studio.js"></script>
+</head>
+<body>
+  <a class="skip" href="#content">Skip to workspace</a>
+  <header class="topbar">
+    <div class="topinner">
+      <a href="#explorer" aria-label="SONAPSE-BIOMORPH neuron explorer" class="brand"><span class="brandmark" aria-hidden="true"><i></i><i></i><i></i></span><span>SONAPSE<span class="hyphen">-</span>BIOMORPH</span></a>
+      <nav aria-label="Studio navigation">
+        <a href="#explorer" aria-current="page">Explorer</a>
+        <a href="#benchmarks">Benchmarks</a>
+        <a href="#evidence">Evidence</a>
+      </nav>
+    </div>
+  </header>
+  <main id="content" tabindex="-1">
+    <noscript><p>This studio needs JavaScript to inspect the included predictions. The dataset manifest and benchmark report are also available in the project.</p></noscript>
+    <p id="failure" role="alert" hidden></p>
+    <div id="workspace" hidden>
+      <section id="explorer" aria-labelledby="explorer-title">
+        <div class="mast">
+          <div><p class="overline">Research studio</p><h1 id="explorer-title">Neural digital twin</h1><p class="subtitle" id="dataset-line"></p></div>
+          <div class="stat"><span id="cohort-count"></span> <span>held-out neurons</span></div>
+        </div>
+        <div class="bodygrid">
+          <aside class="controls card">
+            <h2>Specimen</h2>
+            <label for="specimen">Neuron ID</label>
+            <div class="picker"><select id="specimen"></select><button type="button" id="prev" aria-label="Previous neuron" title="Previous neuron">‹</button><button type="button" id="next" aria-label="Next neuron" title="Next neuron">›</button></div>
+            <dl class="specinfo" id="specimen-info"></dl>
+            <button id="with-geometry" type="button" class="textbtn" hidden>Inspect a reconstructed neuron ↓</button>
+            <fieldset><legend>Input modalities</legend><div id="modalities"></div></fieldset>
+            <label for="model">Prediction model</label><select id="model"></select>
+            <a class="inline" href="#live-prompt" id="prompt-link">Prompt this model ↓</a>
+            <hr>
+            <label class="checkrow"><input type="checkbox" id="reveal" checked><span>Reveal recorded target</span></label>
+            <button class="secondary export" type="button" id="export">Export specimen receipt <span aria-hidden="true">↓</span></button>
+          </aside>
+          <div class="resultgrid">
+            <section class="chartcard" aria-labelledby="plot-title">
+              <div class="charttop"><div><p class="overline">Held-out predictions</p><h2 id="plot-title">Recorded vs. predicted</h2></div><span id="plot-unit" class="unit"></span></div>
+              <canvas id="plot" width="700" height="295" aria-label="Recorded versus predicted values, one point per held-out neuron. The selected neuron is highlighted." role="img"></canvas>
+              <div class="legend"><span><i class="dot"></i>Other neurons</span><span><i class="ring"></i>Selected neuron</span><span><i class="dash"></i>Perfect agreement</span></div>
+            </section>
+            <section class="card result" aria-label="Selected prediction" aria-live="polite">
+              <div class="resulthead"><div><p class="overline">Selected neuron</p><h2 id="target-label">Target</h2></div><span id="result-mode" class="pill"></span></div>
+              <div class="numbers"><div><span>Prediction</span><strong id="prediction"></strong></div><div><span>Recorded</span><strong id="measured"></strong></div><div><span>Absolute error</span><strong id="error"></strong></div></div>
+              <div class="interval"><b>Prediction interval</b><span id="interval"></span></div>
+              <p id="interval-note" class="small"></p>
+            </section>
+          </div>
+        </div>
+        <div class="lowergrid">
+          <section class="card details"><h2>Source measurements</h2><p class="small">Inspect each input in its original feature units.</p><div id="features"></div></section>
+          <section class="card"><h2>Prediction trace</h2><ol id="pipeline" class="pipeline"></ol><a class="inline" href="#evidence">Inspect evidence <span aria-hidden="true">↗</span></a></section>
+        </div>
+        <div class="lowergrid">
+          <section class="card" id="simulation" hidden><p class="overline">Passive membrane model</p><h2>Simulated voltage change</h2>
+            <label for="current">Step current <output id="current-value" for="current">−25 pA</output></label>
+            <input id="current" type="range" min="-50" max="0" step="1" value="-25">
+            <canvas id="sim-plot" width="520" height="170" role="img" aria-label="Simulated membrane voltage change over 100 milliseconds"></canvas>
+            <p class="small" id="sim-summary"></p><p class="small">Passive RC illustration with a fixed 20 ms time constant. Spiking dynamics and recorded voltage traces are outside this model.</p>
+          </section>
+          <section class="card" id="geometry" hidden><p class="overline">Measured reconstruction</p><h2>Neuron morphology</h2>
+            <canvas id="morph-plot" width="520" height="220" role="img" aria-label="Rotatable projection of measured neuron geometry"></canvas>
+            <label for="angle">Projection angle <output id="angle-value" for="angle">0°</output></label>
+            <input id="angle" type="range" min="-180" max="180" step="1" value="0"><p class="small" id="geometry-note"></p>
+            <a id="geometry-source" class="inline" target="_blank" rel="noopener noreferrer">Reconstruction source ↗</a>
+          </section>
+        </div>
+        <section class="card" id="recording" hidden><p class="overline">Electrophysiology</p><h2>Recorded voltage sweep</h2>
+          <canvas id="sweep-plot" width="700" height="185" role="img" aria-label="Recorded voltage over time from the selected neuron"></canvas>
+          <div class="sweeplegend"><span>Recorded voltage</span><span id="model-key" hidden>Matched passive model</span></div>
+          <p id="sweep-note" class="small"></p><a id="sweep-source" class="inline" target="_blank" rel="noopener noreferrer">Sweep source ↗</a>
+        </section>
+        <section class="card qa"><h2>Ask about this neuron</h2><p class="small">Local specimen Q&amp;A uses the selected record and prediction. Ask about a feature, the interval, the inputs or the source.</p>
+          <form id="live-prompt"><h2>Live model prompt</h2>
+            <label for="model-command">Input-resistance request</label>
+            <p class="small">Use the selected model, specimen and checked inputs. Enter “predict” or change measurements, for example “predict with Gad1=4, Gad2=3”. RNA values use ln(1 + CPM).</p>
+            <input id="model-command" type="text" maxlength="500" value="predict" required>
+            <button type="submit" class="secondary">Run model</button>
+            <p id="model-answer" role="status" aria-live="polite"></p>
+            <details><summary>Available feature names and units</summary><ul id="prompt-fields"></ul></details>
+          </form>
+          <form id="qa-form"><label for="question">Question</label><div class="ask"><input id="question" type="text" maxlength="200" list="prompts" placeholder="Which inputs were used?" required><button class="secondary" type="submit">Ask</button></div>
+            <datalist id="prompts"><option value="Which inputs were used?"></option><option value="What is the prediction interval?"></option><option value="Where are the data from?"></option></datalist>
+          </form><p id="answer" role="status" class="answer" hidden></p>
+        </section>
+      </section>
+      <section id="benchmarks" hidden aria-labelledby="bench-title">
+        <div class="mast"><div><p class="overline">Model evaluation</p><h1 id="bench-title">Benchmarks</h1><p class="subtitle" id="bench-subtitle"></p></div></div>
+        <div class="card bench"><div class="row"><h2>Held-out performance</h2><div><label for="bench-mask">Available inputs</label><select id="bench-mask"></select></div></div>
+          <div class="scroll"><table><caption class="sr">Benchmark metrics for the selected inputs</caption><thead><tr><th scope="col">Model</th><th scope="col">Mean absolute error</th><th scope="col">Interval coverage</th><th scope="col">Predictions</th></tr></thead><tbody id="bench-body"></tbody></table></div>
+          <p class="small">Error is measured in the target units. Coverage is the fraction of recorded targets inside their prediction intervals.</p>
+          <a class="inline" href="../../reports/benchmark.json">Open full benchmark results ↗</a>
+        </div>
+      </section>
+      <section id="evidence" hidden aria-labelledby="evidence-title">
+        <div class="mast"><div><p class="overline">Scientific record</p><h1 id="evidence-title">Evidence &amp; provenance</h1><p class="subtitle">Source measurements, model assumptions and limits of the release.</p></div></div>
+        <div class="lowergrid"><section class="card"><h2>Dataset record</h2><dl id="dataset-record" class="record"></dl><a id="source-link" class="inline" target="_blank" rel="noopener noreferrer">Open source dataset ↗</a></section>
+          <section class="card"><h2>Interpretation limits</h2><ul id="limitations"></ul><p id="uncertainty-note" class="small"></p></section></div>
+        <section class="card evidencefiles"><h2>Release records</h2>
+          <a href="../../datasets/manifests/scala_patchseq.json">Paired feature manifest <span>JSON ↗</span></a>
+          <a href="../../datasets/manifests/specimen_examples.json">Reconstruction and recording manifest <span>JSON ↗</span></a>
+          <a href="../../reports/sweep-comparison.json">Measured sweep comparison <span>JSON ↗</span></a>
+          <a href="../../biomorph/evidence/registry.json">Mechanism evidence registry <span>JSON ↗</span></a>
+          <a href="../../docs/architecture/design-basis.json">Coordination design basis <span>JSON ↗</span></a>
+          <a href="../../README.md">Reproduction instructions <span>MD ↗</span></a>
+        </section>
+      </section>
+    </div>
+  </main>
+  <footer><span>SONAPSE-BIOMORPH</span><span>Neural digital twin · Milestone C</span></footer>
+</body>
+</html>

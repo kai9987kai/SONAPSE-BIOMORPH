@@ -1,0 +1,51 @@
+{
+  "version": "C1",
+  "legend": {
+    "statistical predictor": "A fitted model is executed for the named endpoint.",
+    "measured feature adapter": "A deterministic loader preserves measured data or source-derived features. No prediction model is implied.",
+    "visualization-only adapter": "A measured object or published annotation can be inspected, without fitting its biology.",
+    "mechanistic simulator": "A bounded model computes a response under stated assumptions.",
+    "native trained model": "An explicitly fitted neural network. C1 includes a small regression MLP.",
+    "pretrained integration": "A third-party trained model is invoked. No C1 entry has this status.",
+    "unimplemented": "No executable specialist in C1."
+  },
+  "modalities": {
+    "molecular": {
+      "unimplemented": ["DNA sequence representations","RNA sequence and secondary structure","protein sequences","benign enzyme annotation and candidate representations","molecular geometry and conformations","protein structure prediction","protein interaction networks","lipid structures","carbohydrates and glycans","metabolites"]
+    },
+    "multi_omics": {
+      "measured feature adapter": ["transcriptomics: ten marker genes from per-cell exonic counts","single-cell expression profiles: selected Patch-seq panel"],
+      "unimplemented": ["genomics","epigenomics","proteomics","metabolomics","lipidomics","glycomics","spatial transcriptomics","biological pathway graphs"]
+    },
+    "cellular": {
+      "measured feature adapter": ["cellular morphology: reconstructed neuronal feature summaries"],
+      "visualization-only adapter": ["cell-type identification: published RNA-type annotation display only"],
+      "unimplemented": ["organelle representations","cellular segmentation","membrane geometry","cell-to-cell interactions","chemical signalling","differentiation state","cellular growth","developmental trajectories","three-dimensional cellular reconstruction from images"]
+    },
+    "neural": {
+      "measured feature adapter": ["neuron morphology","dendritic geometry: feature table","electrophysiology: seven patch-clamp features"],
+      "visualization-only adapter": ["axonal and dendritic geometry: available same-cell SWC trees","membrane potentials: recorded exemplar sweep"],
+      "statistical predictor": ["input resistance from RNA expression and/or morphometry"],
+      "mechanistic simulator": ["membrane potential change under a passive current step"],
+      "unimplemented": ["neural spike trains","calcium imaging","synaptic connectivity","synaptic weights and delays","connectome topology","neuromodulatory state","plasticity","neural activity prediction beyond the passive step illustration","population dynamics","embodied neural control"]
+    },
+    "tissue_and_physiology": {
+      "unimplemented": ["histology","tissue architecture","tissue segmentation","spatial cell populations","biomechanics","muscle activity","tissue deformation","simplified organ physiology","homeostatic regulation","multiscale physiological simulations"]
+    },
+    "organism_and_environment": {
+      "unimplemented": ["organism morphology","sensory processing","locomotion","behavioural trajectories","environmental interaction","embodied learning","adaptation","phylogenetic relationships","evolutionary simulations","population dynamics","ecological interactions"]
+    }
+  },
+  "translations": {
+    "statistical predictor": ["expression and morphology to neuronal input resistance","expression alone to neuronal input resistance","morphology alone to neuronal input resistance"],
+    "native trained model": ["small tanh MLP predicting neuronal input resistance under each nonempty input mask"],
+    "mechanistic simulator": ["predicted input resistance to a passive RC voltage response"],
+    "visualization-only adapter": ["measured SWC tree to rotatable projection","measured NWB sweep to voltage trace"],
+    "unimplemented": ["RNA to cell-type classifier","molecular structure to 3D scene","protein sequence to structure","expression to general cellular characteristics","pathway to simulation","metabolic measurements to cell state","microscopy segmentation","microscopy to 3D geometry","spatial expression to tissue view","electrophysiology to neuron class probabilities","expression to predicted neural identity","connectivity to network dynamics","activity to behaviour","sensory observation to neural state","neural state to organism action","neural trajectory to explanations","cell states to tissue simulation","connectome to embodied controller","muscle activation to movement","environment to behavioural adaptation","organism trajectory to video","arbitrary biological structure to 3D model"]
+  },
+  "coordination": {
+    "active": ["typed routing","missing-block fallback","per-mask residual intervals","equal-weight regression fusion","joint ridge","small MLP","training-mean comparator"],
+    "optional_experimental": ["population validation-error weighting of identical specialists"],
+    "unimplemented": ["direct learned graft between modalities","graph-conditioned projections","cross-attention","bidirectional graft exchange","local or hybrid propagation","persistent recurrent coordination","associative memory","active learning","constrained replay","continual learning","curriculum learning"]
+  }
+}

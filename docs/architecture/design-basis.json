@@ -1,0 +1,20 @@
+{
+  "schema": "biomorph.design-basis.v1",
+  "recorded_before_implementation": true,
+  "source_repository": "https://github.com/kai9987kai/SUPERMIX-central",
+  "exact_commit": "a305d3a0e476f590b33a84de5a442cafb09abfdd",
+  "implementation_location": "Research interpretation in research/campaign_ii/SUPERMIX_COLLECTIVE_FINDINGS.md; original TETHER implementation and receipts are indexed separately in the evidence registry.",
+  "research_hypothesis": "Specialist reliability estimates improve a coordinated prediction when experts are unreliable.",
+  "experimental_configuration": "Historical digit-classification panel, TETHER versus IIT, clean and double expert damage, seeds 101 through 108.",
+  "baseline_performance": null,
+  "experimental_performance": null,
+  "effect_size_and_uncertainty": {"unit": "accuracy percentage points", "clean": [0.073,-0.146,0.293], "double_damage": [16.99,12.43,21.44], "ordering": ["paired difference","bootstrap lower","bootstrap upper"]},
+  "independent_seeds": 8,
+  "replication_status": "Historical eight-seed panel. Five later jobs reuse seeds and are not independent replications.",
+  "computational_cost": null,
+  "known_failure_modes": ["Clean promotion criterion failed.", "Transfer to correlated errors and real biological modalities is unestablished."],
+  "compatibility_requirements": "Original method uses expert classification posteriors. Applying the principle to continuous regression requires a different estimator.",
+  "scientific_limitations": "This is digit-classification evidence. Missing absolute scores and runtime are unknown in this summary.",
+  "proposed_application": "Optional, ablatable validation-error weighting of otherwise identical biological regression specialists.",
+  "classification": "mixed or context-dependent evidence"
+}
