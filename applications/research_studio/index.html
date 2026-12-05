@@ -76,6 +76,24 @@
             <a id="geometry-source" class="inline" target="_blank" rel="noopener noreferrer">Reconstruction source ↗</a>
           </section>
         </div>
+        <section class="card" aria-labelledby="diagnostic-title"><h2 id="diagnostic-title">Prediction diagnostics</h2>
+          <label for="diagnostic-mode">Live view</label><select id="diagnostic-mode"><option value="ablation">Specimen modality ablation</option><option value="coverage">Cohort interval coverage</option><option value="pair">Compare two neurons</option><option value="residual">Signed error map</option></select>
+          <div id="pair-controls" hidden><label for="reference-neuron">Comparison neuron</label><select id="reference-neuron"></select></div>
+          <div id="error-controls" hidden><label for="error-page">Neurons ranked by absolute error of the selected model</label><select id="error-page"></select></div>
+          <label id="diag-group-label" for="diag-group" hidden>Held-out population</label><select id="diag-group" hidden><option value="all">All held-out neurons</option><option value="type">Selected RNA type</option></select>
+          <p id="diag-note" aria-live="polite"></p>
+          <svg id="diag-chart" viewBox="0 0 680 218" style="width:100%;max-height:260px" role="img"></svg>
+          <div class="scroll"><table><thead id="diag-head"></thead><tbody id="diag-body"></tbody></table></div>
+        </section>
+        <section class="card" aria-labelledby="comparison-title"><h2 id="comparison-title">Live model comparison</h2>
+          <p>Compare all five predictions for this neuron. Sweep one feature across the range observed in the displayed cohort while keeping the other inputs fixed.</p>
+          <label for="sweep-field">Feature sweep</label><select id="sweep-field"></select>
+          <label for="sweep-position">Scenario value</label><input type="range" id="sweep-position" min="0" max="40" value="20">
+          <output id="sweep-value" for="sweep-position"></output>
+          <svg id="sweep-chart" viewBox="0 0 590 190" style="width:100%;max-height:260px" role="img" aria-label="Predicted input resistance across the selected feature range"></svg>
+          <div class="scroll"><table><thead><tr><th>Model</th><th>Original (MΩ)</th><th>Scenario (MΩ)</th></tr></thead><tbody id="comparison-rows"></tbody></table></div>
+          <p class="small">The curves describe model sensitivity. An edited feature combination may lie outside the training distribution.</p>
+        </section>
         <section class="card" id="recording" hidden><p class="overline">Electrophysiology</p><h2>Recorded voltage sweep</h2>
           <canvas id="sweep-plot" width="700" height="185" role="img" aria-label="Recorded voltage over time from the selected neuron"></canvas>
           <div class="sweeplegend"><span>Recorded voltage</span><span id="model-key" hidden>Matched passive model</span></div>

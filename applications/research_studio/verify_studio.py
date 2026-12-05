@@ -37,6 +37,60 @@ def verify_page(page, url, screenshot=None):
     if screenshot:
         page.screenshot(path=screenshot, full_page=False)
     current_index = int(page.locator("#specimen").input_value())
+    mode = page.locator("#diagnostic-mode")
+    mode.select_option("pair")
+    other = cells[(current_index+2) % len(cells)]
+    page.locator("#reference-neuron").select_option(other["id"])
+    pair_rows = page.locator("#diag-body tr")
+    assert pair_rows.count() == 2
+    assert page.locator("#diag-chart circle").count() == 2
+    assert pair_rows.nth(1).locator("th").inner_text() == other["id"]
+    for i,c in enumerate((cells[current_index],other)):
+        p = c["predictions"]["expression+morphology"][data["default_model"]]
+        assert abs(float(pair_rows.nth(i).locator("td").first.inner_text().replace(",", ""))-p["value"]) < .00051
+    page.locator("#reveal").uncheck()
+    assert [pair_rows.nth(i).locator("td").nth(1).inner_text() for i in range(2)] == ["Hidden","Hidden"]
+    mode.select_option("residual")
+    assert f"{len(cells)-1} held-out neurons" in page.locator("#diag-note").inner_text()
+    page.locator("#reveal").check()
+    ranked = sorted(cells,key=lambda c:(-abs(c["predictions"]["expression+morphology"][data["default_model"]]["value"]-c["measured"]),c["id"]))
+    page.locator("#error-page").select_option("1")
+    row = page.locator("#diag-body tr").first
+    assert row.locator("button").inner_text() == ranked[12]["id"]
+    for j,m in enumerate(models):
+        delta = ranked[12]["predictions"]["expression+morphology"][m["id"]]["value"]-ranked[12]["measured"]
+        assert abs(float(row.locator("td").nth(j).inner_text().replace(",",""))-delta)<.00051
+    row.locator("button").click()
+    assert cells[int(page.locator("#specimen").input_value())]["id"] == ranked[12]["id"]
+    page.locator("#specimen").select_option(str(current_index))
+    mode.select_option("ablation")
+    diagnostics = page.locator("#diag-body tr")
+    assert diagnostics.count() == 4
+    for i, key in enumerate(["expression+morphology","expression","morphology","none"]):
+        value = cells[current_index]["predictions"][key][data["default_model"]]["value"]
+        assert abs(float(diagnostics.nth(i).locator("td").first.inner_text().replace(",", "")) - value) < .00051
+    page.locator("#diagnostic-mode").select_option("coverage")
+    for i, model in enumerate(models):
+        hits = sum(c["predictions"]["expression+morphology"][model["id"]]["low"] <= c["measured"] <=
+                   c["predictions"]["expression+morphology"][model["id"]]["high"] for c in cells)
+        assert diagnostics.nth(i).locator("td").first.inner_text() == f"{hits} / {len(cells)}"
+    page.locator("#diag-group").select_option("type")
+    page.locator("#reveal").uncheck()
+    count = sum(c["annotation"] == cells[current_index]["annotation"] for c in cells) - 1
+    assert f"{count} scored neurons" in page.locator("#diag-note").inner_text()
+    page.locator("#reveal").check()
+    page.locator("#diagnostic-mode").select_option("ablation")
+    rows = page.locator("#comparison-rows tr")
+    assert rows.count() == len(models)
+    assert page.locator("#sweep-chart polyline").count() == len(models)
+    for i, model in enumerate(models):
+        shown = rows.nth(i).locator("td").first.inner_text().replace(",", "")
+        expected = cells[current_index]["predictions"]["expression+morphology"][model["id"]]["value"]
+        assert abs(float(shown) - expected) < .00051
+    page.locator("#sweep-position").fill("0")
+    low = rows.all_inner_texts()
+    page.locator("#sweep-position").fill("40")
+    assert rows.all_inner_texts() != low
     for model in models:
         page.locator("#model").select_option(model["id"])
         page.locator("#model-command").fill("predict")

@@ -4,6 +4,12 @@ Inspect one mouse neuron, hide its electrical measurements and estimate its inpu
 
 **[Open the offline research studio](applications/research_studio/index.html)** in a browser. Keep the project directory together. Select neuron `20180103_sample_2` to inspect its reconstruction and recording. Switch off morphology, compare equal fusion with joint ridge, then reveal the measured resistance. The displayed interval comes from separate calibration mice. Export a specimen receipt to save the selection and result.
 
+## Explore predictions
+
+The explorer’s **Prediction diagnostics** menu includes specimen modality ablation, cohort interval coverage, a two-neuron comparison and a signed error map. For a paired comparison, choose a second neuron to see its estimate and individual prediction interval under the same model and input mask. The error map ranks held-out neurons by the selected model’s absolute error and shows signed errors for all five models on a shared color scale. Click a neuron ID to inspect its measurements. Hiding the selected recording conceals both recorded values in the pair view and removes the selected specimen from the error ranking.
+
+**Live model comparison** sweeps one enabled feature while holding the remaining specimen measurements fixed. **Prompt this model** evaluates an individual request against the same fitted coefficients.
+
 ## Run and reproduce
 
 The browser demo requires only JavaScript. The Python release works from this source directory with Python 3.10+ and the dependencies in `pyproject.toml`. On Windows, in PowerShell:

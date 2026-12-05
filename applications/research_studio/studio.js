@@ -133,6 +133,8 @@
   }
 
   function render() {
+    renderDiagnostics();
+    renderComparison();
     setText("model-answer", "");
     const record = cell(), result = prediction(record);
     const info = el("specimen-info");
@@ -429,6 +431,196 @@
 
   populate();
   const dot = (a, b) => a.reduce((sum, value, i) => sum + value * b[i], 0);
+  function evaluateModel(model, edits) {
+    const fit = data.checkpoint, specimen = cell();
+    const blocks = [...chosen].sort(), groups = {};
+    for (const b of blocks) {
+      const raw = data.feature_order[b].map((k,i) => edits.has(k) ? edits.get(k) : specimen.features[b][i].value);
+      const scaler = fit.scalers[b];
+      groups[b] = raw.map((v,i) => v == null ? 0 : (v-scaler.center[i])/scaler.scale[i]).concat(raw.map(v => Number(v == null)));
+    }
+    const key = activeKey(), x = blocks.flatMap(b => groups[b]);
+    let value = fit.prior;
+    if (blocks.length && model !== "prior") {
+      if (model === "joint") value = dot(x, fit.joint[key].coef) + fit.joint[key].intercept;
+      else if (model === "mlp") {
+        const net = fit.mlp[key], [w,b,v,c] = net.parameters;
+        const h = b.map((bias,j) => Math.tanh(bias + x.reduce((sum,z,i) => sum + z*w[i][j],0)));
+        value = (dot(h,v) + c[0])*net.scale + net.center;
+      } else {
+        const weights = blocks.map(b => model === "weighted" ? fit.reliability[b] : 1);
+        const scores = blocks.map(b => dot(groups[b], fit.specialists[b].coef) + fit.specialists[b].intercept);
+        value = dot(scores, weights) / weights.reduce((a,b) => a+b,0);
+      }
+    }
+    if (!Number.isFinite(value)) throw Error("These values exceed the numerical range of the model.");
+    return value;
+  }
+  function renderDiagnostics() {
+    const mode = el("diagnostic-mode").value;
+    const coverage = mode === "coverage";
+    const record = cell(), model = chosenModel(), mask = activeKey();
+    el("diag-group-label").hidden = el("diag-group").hidden = !coverage;
+    const graph = el("diag-chart"), body = el("diag-body"), header = node("tr");
+    graph.replaceChildren();
+    body.replaceChildren();
+    el("pair-controls").hidden = mode !== "pair";
+    el("error-controls").hidden = mode !== "residual";
+    graph.style.display = mode === "residual" ? "none" : "";
+    if (mode === "residual") {
+      header.append(node("th","Neuron"),...models.map(m=>node("th",m.label)));
+      el("diag-head").replaceChildren(header);
+      const residual = (c,m) => c.predictions[mask][m].value - c.measured;
+      const scored = cells.filter(c => measuredVisible() || c !== record)
+        .sort((a,b)=>Math.abs(residual(b,model))-Math.abs(residual(a,model)) || a.id.localeCompare(b.id));
+      const pageMenu = el("error-page"), size = 12;
+      const page = Math.min(Number(pageMenu.value)||0, Math.ceil(scored.length/size)-1);
+      pageMenu.replaceChildren();
+      for (let i=0;i<scored.length;i+=size) pageMenu.add(option(i/size,(i+1)+"–"+Math.min(scored.length,i+size)));
+      pageMenu.value = String(page);
+      // One shared scale across the entire visible cohort and all five model columns.
+      const scale = Math.max(1,...scored.flatMap(c=>models.map(m=>Math.abs(residual(c,m.id)))));
+      setText("diag-note",scored.length+" held-out neurons · "+maskName(mask)+". Values are predicted minus recorded resistance in MΩ. Orange indicates overprediction and blue indicates underprediction. Select a neuron ID to inspect it.");
+      for (const c of scored.slice(page*size,(page+1)*size)) {
+        const tr=node("tr"), th=node("th"), button=node("button",c.id);
+        button.type="button"; button.className="secondary"; th.scope="row";
+        button.addEventListener("click",()=>{el("specimen").value=String(cells.indexOf(c));render();el("specimen").focus();});
+        th.append(button);tr.append(th);
+        for (const m of models) {
+          const e=residual(c,m.id), td=node("td",(e>0?"+":"")+display(e));
+          const rgb=e>0?"222,128,52":"51,134,185";
+          td.style.backgroundColor="rgba("+rgb+","+(.55*Math.sqrt(Math.abs(e)/scale))+")";
+          tr.append(td);
+        }
+        body.append(tr);
+      }
+      return;
+    }
+    const headings = mode === "pair" ? ["Neuron","Prediction (MΩ)","Recorded (MΩ)","90% interval (MΩ)"] : coverage ? ["Model","Inside / scored","Coverage","Mean width (MΩ)"] :
+      ["Available inputs","Prediction (MΩ)","Change from both (MΩ)","90% interval (MΩ)"];
+    headings.forEach(h => header.append(node("th",h)));
+    el("diag-head").replaceChildren(header);
+    const rows = [];
+    let low = 0, high = 100;
+    if (mode === "pair") {
+      const menu=el("reference-neuron"), previous=menu.value;
+      menu.replaceChildren(...cells.filter(c=>c!==record).map(c=>option(c.id,c.id)));
+      if (previous && previous!==record.id) menu.value=previous;
+      const other=cells.find(c=>c.id===menu.value);
+      const first=prediction(record), second=prediction(other);
+      for (const c of [record,other]) {
+        const p=prediction(c);
+        rows.push({label:c.id,start:p.low,end:p.high,point:p.value,
+          values:[display(p.value),measuredVisible()?display(c.measured):"Hidden",display(p.low)+" to "+display(p.high)]});
+      }
+      low=Math.floor(Math.min(first.low,second.low));
+      high=Math.max(low+1,Math.ceil(Math.max(first.high,second.high)));
+      setText("diag-note",name(model)+" · "+maskName(mask)+". Comparison minus selected prediction: "+withUnit(second.value-first.value)+
+        ". Each line is an individual prediction interval. "+(other.group===record.group?"Both neurons come from the same mouse.":"These neurons come from different mice."));
+    } else if (coverage) {
+      const cohort = cells.filter(r => (measuredVisible() || r !== record) &&
+        (el("diag-group").value === "all" || r.annotation === record.annotation));
+      setText("diag-note", maskName(mask)+" · "+cohort.length+" scored neurons. The dashed line marks nominal 90% coverage. Small groups give imprecise coverage estimates."+
+        (measuredVisible() ? "" : " The concealed specimen is excluded."));
+      for (const m of models) {
+        const preds = cohort.map(r=>r.predictions[mask][m.id]);
+        const hits = preds.filter((p,i)=>p.low<=cohort[i].measured && cohort[i].measured<=p.high).length;
+        const pct = cohort.length ? 100*hits/cohort.length : null;
+        const width = cohort.length ? preds.reduce((s,p)=>s+p.high-p.low,0)/cohort.length : null;
+        rows.push({label:m.label,start:0,end:pct,point:pct,values:[hits+" / "+cohort.length,pct===null?"—":display(pct)+"%",width===null?"—":display(width)]});
+      }
+    } else {
+      const full = modalities.map(m=>m.id).sort().join("+");
+      const baseline = record.predictions[full][model].value;
+      for (const key of [full,...modalities.map(m=>m.id),"none"]) {
+        const p = record.predictions[key][model];
+        rows.push({label:maskName(key),start:p.low,end:p.high,point:p.value,
+          values:[display(p.value),display(p.value-baseline),display(p.low)+" to "+display(p.high)]});
+      }
+      low = Math.floor(Math.min(...rows.map(r=>r.start)));
+      high = Math.max(low+1,Math.ceil(Math.max(...rows.map(r=>r.end))));
+      setText("diag-note",record.id+" · "+name(model)+". Each row scores the same neuron under a different input mask. Dots show estimates and lines show calibrated intervals.");
+    }
+    graph.setAttribute("aria-label",el("diag-note").textContent);
+    function draw(tag,attrs,label) {
+      const item = document.createElementNS("http://www.w3.org/2000/svg",tag);
+      for (const [key,val] of Object.entries(attrs)) item.setAttribute(key,val);
+      if (label!==undefined) item.textContent=label;
+      graph.append(item);
+    }
+    const x=v=>240+400*(v-low)/(high-low);
+    if (coverage) draw("line",{x1:x(90),x2:x(90),y1:5,y2:177,stroke:"#895a37","stroke-dasharray":"3 3"});
+    rows.forEach((r,i)=>{
+      const tr=node("tr"), th=node("th",r.label);
+      th.scope="row"; tr.append(th,...r.values.map(v=>node("td",v))); body.append(tr);
+      const y=23+34*i;
+      draw("text",{x:2,y:y+4,"font-size":14},r.label);
+      if (r.point===null) return;
+      draw("line",{x1:x(r.start),x2:x(r.end),y1:y,y2:y,stroke:"#69a998","stroke-width":5});
+      draw("circle",{cx:x(r.point),cy:y,r:5,fill:"#155647"});
+    });
+    const unit=coverage?"%":" MΩ";
+    draw("text",{x:x(low),y:203},display(low)+unit);
+    draw("text",{x:x(high),y:203,"text-anchor":"end"},display(high)+unit);
+  }
+  el("diagnostic-mode").addEventListener("change",renderDiagnostics);
+  el("diag-group").addEventListener("change",renderDiagnostics);
+  el("reference-neuron").addEventListener("change",renderDiagnostics);
+  el("error-page").addEventListener("change",renderDiagnostics);
+  function renderComparison() {
+    const fieldMenu = el("sweep-field"), former = fieldMenu.value;
+    fieldMenu.replaceChildren();
+    for (const block of chosen) {
+      data.feature_order[block].forEach((f,i) => fieldMenu.add(option(f, f+" ("+cell().features[block][i].unit+")")));
+    }
+    if ([...fieldMenu.options].some(o => o.value === former)) fieldMenu.value = former;
+    const field = fieldMenu.value;
+    const block = [...chosen].find(b => data.feature_order[b].includes(field));
+    const chart = el("sweep-chart"), slider = el("sweep-position");
+    slider.disabled = !block;
+    chart.hidden = !block;
+    const colors = ["#236655","#a24b28","#4267a4","#783d88","#526066"];
+    let steps = [], selected = Number(slider.value);
+    if (block) {
+      const i = data.feature_order[block].indexOf(field);
+      const observed = cells.map(c => c.features[block][i].value).filter(Number.isFinite);
+      const low = Math.min(...observed), high = Math.max(...observed);
+      steps = Array.from({length:41}, (_,j) => low+(high-low)*j/40);
+      if (cell().features[block][i].unit === "count") steps = steps.map(Math.round);
+      setText("sweep-value", field+" = "+display(steps[selected])+" "+cell().features[block][i].unit);
+    } else setText("sweep-value","Enable an input modality to sweep a feature.");
+    const curves = models.map(m => steps.map(v => evaluateModel(m.id,new Map([[field,v]]))));
+    const rows = el("comparison-rows");
+    rows.replaceChildren();
+    models.forEach((m,i) => {
+      const tr = node("tr"), label = node("th",m.label);
+      label.scope = "row";
+      label.style.borderLeft = "4px solid "+colors[i];
+      const baseline = evaluateModel(m.id,new Map());
+      tr.append(label,node("td",display(baseline)),node("td",block ? display(curves[i][selected]) : "—"));
+      rows.append(tr);
+    });
+    if (!block) return;
+    const lo = Math.floor(Math.min(...curves.flat())), hi = Math.max(lo+1,Math.ceil(Math.max(...curves.flat())));
+    chart.replaceChildren();
+    function shape(tag,attrs,text) {
+      const item = document.createElementNS("http://www.w3.org/2000/svg",tag);
+      for (const [k,v] of Object.entries(attrs)) item.setAttribute(k,v);
+      if (text !== undefined) item.textContent = text;
+      chart.append(item);
+    }
+    const x=j=>70+12*j, y=v=>155-128*(v-lo)/(hi-lo);
+    for (const v of [lo,hi]) {
+      shape("line",{x1:70,x2:550,y1:y(v),y2:y(v),stroke:"#b7c6bf"});
+      shape("text",{x:4,y:y(v)+4},v+" MΩ");
+    }
+    shape("line",{x1:x(selected),x2:x(selected),y1:27,y2:155,stroke:"#999","stroke-dasharray":"3 3"});
+    curves.forEach((c,i)=>shape("polyline",{points:c.map((v,j)=>x(j)+","+y(v)).join(" "),fill:"none",stroke:colors[i],"stroke-width":2}));
+    shape("text",{x:70,y:182},display(steps[0]));
+    shape("text",{x:550,y:182,"text-anchor":"end"},display(steps[40]));
+  }
+  el("sweep-field").addEventListener("change",renderComparison);
+  el("sweep-position").addEventListener("input",renderComparison);
   function runPrompt(event) {
     event.preventDefault();
     const model = chosenModel(), fit = data.checkpoint, specimen = cell();
@@ -444,29 +636,9 @@
         if (edits.has(field)) throw Error("Enter each feature only once.");
         edits.set(field, Number(pair[2]));
       }
-      const blocks = [...chosen].sort(), groups = {};
-      for (const b of blocks) {
-        const raw = data.feature_order[b].map((k,i) => edits.has(k) ? edits.get(k) : specimen.features[b][i].value);
-        const scaler = fit.scalers[b];
-        groups[b] = raw.map((v,i) => v == null ? 0 : (v-scaler.center[i])/scaler.scale[i]).concat(raw.map(v => Number(v == null)));
-      }
-      const key = activeKey(), x = blocks.flatMap(b => groups[b]);
-      let value = fit.prior;
-      if (blocks.length && model !== "prior") {
-        if (model === "joint") value = dot(x, fit.joint[key].coef) + fit.joint[key].intercept;
-        else if (model === "mlp") {
-          const net = fit.mlp[key], [w,b,v,c] = net.parameters;
-          const h = b.map((bias,j) => Math.tanh(bias + x.reduce((sum,z,i) => sum + z*w[i][j],0)));
-          value = (dot(h,v) + c[0])*net.scale + net.center;
-        } else {
-          const weights = blocks.map(b => model === "weighted" ? fit.reliability[b] : 1);
-          const scores = blocks.map(b => dot(groups[b], fit.specialists[b].coef) + fit.specialists[b].intercept);
-          value = dot(scores, weights) / weights.reduce((a,b) => a+b,0);
-        }
-      }
-      if (!Number.isFinite(value)) throw Error("These values exceed the numerical range of the model.");
+      const key = activeKey(), value = evaluateModel(model, edits);
       const radius = fit.intervals[key][model];
-      const context = model === "prior" || !blocks.length ? "Training mean; specimen inputs do not affect this result." : maskName(key) + ".";
+      const context = model === "prior" || !chosen.size ? "Training mean; specimen inputs do not affect this result." : maskName(key) + ".";
       setText("model-answer", name(model) + " · " + specimen.id + " · " + context + " Predicted " + withUnit(value) +
         ". Calibration interval " + withUnit(value-radius) + " to " + withUnit(value+radius) + "." +
         (edits.size ? " Edited-input scenario. Coverage on edited measurements is untested." : ""));
